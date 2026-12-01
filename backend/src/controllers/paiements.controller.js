@@ -183,7 +183,6 @@ export async function getPaiement(req, res) {
   }
 }
 
-
 export async function createPaiement(req, res) {
   try {
     const {
@@ -303,10 +302,10 @@ export async function createPaiement(req, res) {
   }
 }
 
-
 export async function updatePaiement(req, res) {
   try {
     const { id } = req.params;
+    const body = req.body;
 
     const existingPaiement = await prisma.t_Paiements.findFirst({
       where: {
@@ -321,50 +320,37 @@ export async function updatePaiement(req, res) {
       });
     }
 
-    const {
-      ID_Prestation,
-      Date_Paiement,
-      Date_Encaissement,
-      Date_Declaration,
-      Montant_Paiement,
-      Moyen_Paiement,
-      E_Reporting_Paiement,
-      E_Facture_Paiement,
-      E_Other_Paiement,
-    } = req.body;
-
     const prestationId =
-      ID_Prestation !== undefined
-        ? ID_Prestation
+      body.ID_Prestation !== undefined
+        ? body.ID_Prestation
         : existingPaiement.ID_Prestation;
 
     if (typeof prestationId !== "string" || !prestationId.trim()) {
       return res.status(400).json({
-        error: "ID_Prestation is required",
+        error: "ID_Prestation is invalid",
       });
     }
 
-    const montant = parseAmount(
-      Montant_Paiement !== undefined
-        ? Montant_Paiement
-        : existingPaiement.Montant_Paiement,
-    );
+    const montant =
+      body.Montant_Paiement !== undefined
+        ? parseAmount(body.Montant_Paiement)
+        : Number(existingPaiement.Montant_Paiement);
 
-    if (montant === null) {
+    if (montant === null || !Number.isFinite(montant)) {
       return res.status(400).json({
         error: "Montant invalide",
       });
     }
 
-    const moyenPaiementFinal =
-      Moyen_Paiement !== undefined
-        ? Moyen_Paiement
+    const moyenPaiement =
+      body.Moyen_Paiement !== undefined
+        ? body.Moyen_Paiement
         : existingPaiement.Moyen_Paiement;
 
     if (
-      moyenPaiementFinal !== null &&
-      moyenPaiementFinal !== undefined &&
-      typeof moyenPaiementFinal !== "string"
+      moyenPaiement !== null &&
+      moyenPaiement !== undefined &&
+      typeof moyenPaiement !== "string"
     ) {
       return res.status(400).json({
         error: "Moyen_Paiement is invalid",
@@ -372,23 +358,22 @@ export async function updatePaiement(req, res) {
     }
 
     const hasMoyen =
-      typeof moyenPaiementFinal === "string" &&
-      moyenPaiementFinal.trim() !== "";
+      typeof moyenPaiement === "string" && moyenPaiement.trim() !== "";
 
     const paymentTypes = validatePaymentTypes({
       E_Reporting_Paiement:
-        E_Reporting_Paiement !== undefined
-          ? E_Reporting_Paiement
+        body.E_Reporting_Paiement !== undefined
+          ? body.E_Reporting_Paiement
           : existingPaiement.E_Reporting_Paiement,
 
       E_Facture_Paiement:
-        E_Facture_Paiement !== undefined
-          ? E_Facture_Paiement
+        body.E_Facture_Paiement !== undefined
+          ? body.E_Facture_Paiement
           : existingPaiement.E_Facture_Paiement,
 
       E_Other_Paiement:
-        E_Other_Paiement !== undefined
-          ? E_Other_Paiement
+        body.E_Other_Paiement !== undefined
+          ? body.E_Other_Paiement
           : existingPaiement.E_Other_Paiement,
     });
 
@@ -401,85 +386,60 @@ export async function updatePaiement(req, res) {
     const hasType =
       paymentTypes.eReporting || paymentTypes.eFacture || paymentTypes.eOther;
 
+    const encaissementDate =
+      body.Date_Encaissement !== undefined
+        ? parseDate(body.Date_Encaissement, "Date_Encaissement", {
+            nullable: true,
+          })
+        : existingPaiement.Date_Encaissement;
 
-    const prestation = await prisma.t_Prestations.findFirst({
-      where: {
-        ID_Prestation: prestationId.trim(),
-        Proprietaire_Prestation: {
-          is: {
-            ID_User: req.user.userId,
-          },
-        },
-      },
-    });
+    if (encaissementDate?.error) {
+      return res.status(400).json(encaissementDate);
+    }
 
-    if (!prestation) {
-      return res.status(404).json({
-        error: "Prestation not found",
-      });
+    const declarationDate =
+      body.Date_Declaration !== undefined
+        ? parseDate(body.Date_Declaration, "Date_Declaration", {
+            nullable: true,
+          })
+        : existingPaiement.Date_Declaration;
+
+    if (declarationDate?.error) {
+      return res.status(400).json(declarationDate);
     }
 
     if (existingPaiement.Date_Declaration) {
       const forbiddenChanges = [];
 
-      if (prestationId !== existingPaiement.ID_Prestation) {
+      if (prestationId.trim() !== existingPaiement.ID_Prestation) {
         forbiddenChanges.push("Prestation");
       }
 
-      if (
-        Montant_Paiement !== undefined &&
-        montant !== Number(existingPaiement.Montant_Paiement)
-      ) {
+      if (montant !== Number(existingPaiement.Montant_Paiement)) {
         forbiddenChanges.push("Montant");
       }
 
       if (
-        Moyen_Paiement !== undefined &&
-        (moyenPaiementFinal?.trim() || null) !==
-          (existingPaiement.Moyen_Paiement || null)
+        (hasMoyen ? moyenPaiement.trim() : null) !==
+        (existingPaiement.Moyen_Paiement || null)
       ) {
         forbiddenChanges.push("Moyen de paiement");
       }
 
       if (
-        E_Reporting_Paiement !== undefined &&
-        paymentTypes.eReporting !== existingPaiement.E_Reporting_Paiement
-      ) {
-        forbiddenChanges.push("Type de paiement");
-      }
-
-      if (
-        E_Facture_Paiement !== undefined &&
-        paymentTypes.eFacture !== existingPaiement.E_Facture_Paiement
-      ) {
-        forbiddenChanges.push("Type de paiement");
-      }
-
-      if (
-        E_Other_Paiement !== undefined &&
+        paymentTypes.eReporting !== existingPaiement.E_Reporting_Paiement ||
+        paymentTypes.eFacture !== existingPaiement.E_Facture_Paiement ||
         paymentTypes.eOther !== existingPaiement.E_Other_Paiement
       ) {
         forbiddenChanges.push("Type de paiement");
       }
 
-      if (Date_Declaration !== undefined) {
-        const newDeclarationDate = parseDate(
-          Date_Declaration,
-          "Date_Declaration",
-          { nullable: true },
-        );
-
-        if (newDeclarationDate?.error) {
-          return res.status(400).json(newDeclarationDate);
-        }
-
-        if (
-          !newDeclarationDate ||
-          newDeclarationDate.getTime() !==
-            existingPaiement.Date_Declaration.getTime()
-        ) {
-          forbiddenChanges.push("Date de déclaration");
-        }
+      if (
+        !declarationDate ||
+        declarationDate.getTime() !==
+          existingPaiement.Date_Declaration.getTime()
+      ) {
+        forbiddenChanges.push("Date de déclaration");
       }
 
       if (forbiddenChanges.length > 0) {
@@ -489,59 +449,35 @@ export async function updatePaiement(req, res) {
         });
       }
 
-      const data = {};
-
-      if (Date_Paiement !== undefined) {
-        const paiementDate = parseDate(Date_Paiement, "Date_Paiement");
-
-        if (paiementDate?.error) {
-          return res.status(400).json(paiementDate);
-        }
-
-        data.Date_Paiement = paiementDate;
+      // Un paiement déclaré doit rester encaissé.
+      if (!encaissementDate) {
+        return res.status(400).json({
+          error:
+            "Impossible de supprimer la date d'encaissement d'un paiement déjà déclaré.",
+        });
       }
+    }
 
-      if (Date_Encaissement !== undefined) {
-        const encaissementDate = parseDate(
-          Date_Encaissement,
-          "Date_Encaissement",
-          { nullable: true },
-        );
-
-        if (encaissementDate?.error) {
-          return res.status(400).json(encaissementDate);
-        }
-
-        data.Date_Encaissement = encaissementDate;
-      }
-
-      const paiement = await prisma.t_Paiements.update({
+    if (
+      body.ID_Prestation !== undefined &&
+      prestationId.trim() !== existingPaiement.ID_Prestation
+    ) {
+      const prestation = await prisma.t_Prestations.findFirst({
         where: {
-          ID_Paiement: id,
+          ID_Prestation: prestationId.trim(),
+          Proprietaire_Prestation: {
+            is: {
+              ID_User: req.user.userId,
+            },
+          },
         },
-        data,
-        include: paiementInclude,
       });
 
-      return res.json(paiement);
-    }
-
-    const encaissementDate =
-      Date_Encaissement !== undefined
-        ? parseDate(Date_Encaissement, "Date_Encaissement", { nullable: true })
-        : existingPaiement.Date_Encaissement;
-
-    if (encaissementDate?.error) {
-      return res.status(400).json(encaissementDate);
-    }
-
-    const declarationDate =
-      Date_Declaration !== undefined
-        ? parseDate(Date_Declaration, "Date_Declaration", { nullable: true })
-        : existingPaiement.Date_Declaration;
-
-    if (declarationDate?.error) {
-      return res.status(400).json(declarationDate);
+      if (!prestation) {
+        return res.status(404).json({
+          error: "Prestation not found",
+        });
+      }
     }
 
     const validationError = validateEncaissement({
@@ -563,28 +499,60 @@ export async function updatePaiement(req, res) {
       });
     }
 
-    const data = {
-      ID_Prestation: prestationId.trim(),
-      Montant_Paiement: montant,
+    const data = {};
 
-      Moyen_Paiement: hasMoyen ? moyenPaiementFinal.trim() : null,
+    if (body.ID_Prestation !== undefined) {
+      data.ID_Prestation = prestationId.trim();
+    }
 
-      E_Reporting_Paiement: paymentTypes.eReporting,
-      E_Facture_Paiement: paymentTypes.eFacture,
-      E_Other_Paiement: paymentTypes.eOther,
+    if (body.Montant_Paiement !== undefined) {
+      data.Montant_Paiement = montant;
+    }
 
-      Date_Encaissement: encaissementDate,
-      Date_Declaration: declarationDate,
-    };
+    if (body.Moyen_Paiement !== undefined) {
+      data.Moyen_Paiement = hasMoyen ? moyenPaiement.trim() : null;
+    }
 
-    if (Date_Paiement !== undefined) {
-      const paiementDate = parseDate(Date_Paiement, "Date_Paiement");
+    if (body.E_Reporting_Paiement !== undefined) {
+      data.E_Reporting_Paiement = paymentTypes.eReporting;
+    }
+
+    if (body.E_Facture_Paiement !== undefined) {
+      data.E_Facture_Paiement = paymentTypes.eFacture;
+    }
+
+    if (body.E_Other_Paiement !== undefined) {
+      data.E_Other_Paiement = paymentTypes.eOther;
+    }
+
+    if (body.Date_Paiement !== undefined) {
+      const paiementDate = parseDate(body.Date_Paiement, "Date_Paiement");
 
       if (paiementDate?.error) {
         return res.status(400).json(paiementDate);
       }
 
       data.Date_Paiement = paiementDate;
+    }
+
+    if (body.Date_Encaissement !== undefined) {
+      data.Date_Encaissement = encaissementDate;
+    }
+
+    if (body.Date_Declaration !== undefined) {
+      data.Date_Declaration = declarationDate;
+    }
+
+    if (Object.keys(data).length === 0) {
+      const paiement = await prisma.t_Paiements.findFirst({
+        where: {
+          ID_Paiement: id,
+          ...paiementOwnerWhere(req.user.userId),
+        },
+        include: paiementInclude,
+      });
+
+      return res.json(paiement);
     }
 
     const paiement = await prisma.t_Paiements.update({
@@ -604,7 +572,6 @@ export async function updatePaiement(req, res) {
     });
   }
 }
-
 
 export async function deletePaiement(req, res) {
   try {
@@ -635,6 +602,116 @@ export async function deletePaiement(req, res) {
 
     return res.status(500).json({
       error: "Internal server error",
+    });
+  }
+}
+
+export async function declarerPaiementsGroupe(req, res) {
+  try {
+    const { ids, type, dateDeclaration } = req.body;
+
+    if (
+      !Array.isArray(ids) ||
+      ids.length === 0 ||
+      ids.some((id) => typeof id !== "string" || !id.trim())
+    ) {
+      return res.status(400).json({
+        error: "La liste des paiements est invalide.",
+      });
+    }
+
+    const uniqueIds = [...new Set(ids)];
+
+    if (uniqueIds.length !== ids.length) {
+      return res.status(400).json({
+        error: "La liste contient des paiements en double.",
+      });
+    }
+
+    if (!["reporting", "facturing"].includes(type)) {
+      return res.status(400).json({
+        error: "Le type de déclaration est invalide.",
+      });
+    }
+
+    const parsedDate = parseDate(dateDeclaration, "Date_Declaration");
+
+    if (!parsedDate || parsedDate.error) {
+      return res.status(400).json({
+        error: "La date de déclaration est invalide.",
+      });
+    }
+
+    const typeWhere =
+      type === "reporting"
+        ? { E_Reporting_Paiement: true }
+        : { E_Facture_Paiement: true };
+
+    const paiementWhere = {
+      ID_Paiement: {
+        in: uniqueIds,
+      },
+      Date_Encaissement: {
+        not: null,
+      },
+      Date_Declaration: null,
+      ...typeWhere,
+      ...paiementOwnerWhere(req.user.userId),
+    };
+
+    await prisma.$transaction(async (tx) => {
+      const paiements = await tx.t_Paiements.findMany({
+        where: paiementWhere,
+        select: {
+          ID_Paiement: true,
+        },
+      });
+
+      if (paiements.length !== uniqueIds.length) {
+        const error = new Error(
+          "Certains paiements ne sont plus éligibles à la déclaration. Vérifiez qu'ils sont encaissés, non déclarés et correspondent au type sélectionné.",
+        );
+
+        error.code = "PAYMENTS_NOT_ELIGIBLE";
+        throw error;
+      }
+
+      const result = await tx.t_Paiements.updateMany({
+        where: paiementWhere,
+        data: {
+          Date_Declaration: parsedDate,
+        },
+      });
+
+      if (result.count !== uniqueIds.length) {
+        const error = new Error(
+          "La déclaration groupée n'a pas pu être effectuée. Certains paiements ont été modifiés entre-temps.",
+        );
+
+        error.code = "PAYMENTS_UPDATE_CONFLICT";
+        throw error;
+      }
+    });
+
+    return res.json({
+      message: "Déclaration groupée effectuée avec succès.",
+      count: uniqueIds.length,
+      dateDeclaration: parsedDate,
+    });
+  } catch (error) {
+    if (
+      error.code === "PAYMENTS_NOT_ELIGIBLE" ||
+      error.code === "PAYMENTS_UPDATE_CONFLICT"
+    ) {
+      return res.status(409).json({
+        error: error.message,
+      });
+    }
+
+    console.error("Déclaration groupée error:", error);
+
+    return res.status(500).json({
+      error: "Erreur lors de la déclaration groupée.",
     });
   }
 }

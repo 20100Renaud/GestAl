@@ -6,6 +6,7 @@ import {
   createPaiement,
   updatePaiement,
   deletePaiement,
+  declarerPaiementsGroupe,
 } from "../controllers/paiements.controller.js";
 
 import { authenticate } from "../middleware/auth.middleware.js";
@@ -18,7 +19,8 @@ router.use(authenticate, requireClient);
 router.get("/", getPaiements);
 router.get("/:id", getPaiement);
 router.post("/", createPaiement);
-router.put("/:id", updatePaiement);
+router.patch("/declaration-groupee", declarerPaiementsGroupe);
+router.patch("/:id", updatePaiement);
 router.delete("/:id", deletePaiement);
 
 export default router;

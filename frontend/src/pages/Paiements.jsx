@@ -7,11 +7,14 @@ import useConfirm from "../hooks/useConfirm.jsx";
 import PaiementsModal from "../components/modals/Paiements_Modal.jsx";
 import Alert from "../components/alerts/Alert.jsx";
 import ErrorModal from "../components/alerts/ErrorModal.jsx";
+import DeclarationGroupeeModal from "../components/modals/DeclarationGroupee_Modal.jsx";
+import Button from "../components/ui/Button.jsx";
 import {
   ChevronDown,
   BanknoteArrowDown,
   FileClock,
   FileCheck,
+  FileCheck2,
 } from "lucide-react";
 
 import Table, {
@@ -27,6 +30,7 @@ import {
   createPaiement,
   updatePaiement,
   deletePaiement,
+  declarerPaiementsGroupe,
 } from "../api/paiements.js";
 
 import { getPrestations } from "../api/prestations.js";
@@ -63,6 +67,8 @@ export default function Paiements() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [showErrorModal, setShowErrorModal] = useState(false);
+  const [showDeclarationModal, setShowDeclarationModal] = useState(false);
+  const [savingDeclaration, setSavingDeclaration] = useState(false);
 
   async function loadData() {
     try {
@@ -406,12 +412,47 @@ export default function Paiements() {
     filterPaiement,
   ]);
 
+  const paiementsReporting = paiements.filter(
+    (p) => p.E_Reporting_Paiement && p.Date_Encaissement && !p.Date_Declaration,
+  );
+
+  const paiementsFacturing = paiements.filter(
+    (p) => p.E_Facture_Paiement && p.Date_Encaissement && !p.Date_Declaration,
+  );
+
   const totalMontant = useMemo(() => {
     return filteredPaiements.reduce(
       (total, paiement) => total + (Number(paiement.Montant_Paiement) || 0),
       0,
     );
   }, [filteredPaiements]);
+
+  async function handleDeclarationGroupee({ type, dateDeclaration }) {
+    const liste =
+      type === "reporting" ? paiementsReporting : paiementsFacturing;
+
+    if (!liste.length || !dateDeclaration) return;
+
+    try {
+      setSavingDeclaration(true);
+      setError("");
+
+      await declarerPaiementsGroupe({
+        ids: liste.map((paiement) => paiement.ID_Paiement),
+        type,
+        dateDeclaration,
+      });
+
+      await loadData();
+
+      setShowDeclarationModal(false);
+    } catch (err) {
+      setError(err.message);
+      setShowErrorModal(true);
+    } finally {
+      setSavingDeclaration(false);
+    }
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -737,6 +778,20 @@ export default function Paiements() {
         </button>
       </div>
 
+      {/* Btn déclaration */}
+      <div className="flex justify-end mb-3">
+        <Button
+          variant="clear_blue"
+          onClick={() => setShowDeclarationModal(true)}
+          disabled={
+            paiementsReporting.length === 0 && paiementsFacturing.length === 0
+          }
+        >
+          <FileCheck2 size={18} className="mr-2" />
+          Déclaration groupée
+        </Button>
+      </div>
+
       {/* Count */}
       {!loading && (
         <div className="flex justify-center">
@@ -765,7 +820,7 @@ export default function Paiements() {
         <Table>
           <TableHead>
             <TableRow>
-              <TableHeader>Encaissé</TableHeader>
+              <TableHeader>état</TableHeader>
               <TableHeader>Propriétaire</TableHeader>
               <TableHeader>Montant</TableHeader>
               <TableHeader className="hidden lg:table-cell">Moyen</TableHeader>
@@ -842,6 +897,15 @@ export default function Paiements() {
         onSubmit={handleSubmit}
         onDelete={handleDelete}
         onOpenPrestation={() => openPrestation(selectedPrestation)}
+      />
+
+      <DeclarationGroupeeModal
+        open={showDeclarationModal}
+        reportingCount={paiementsReporting.length}
+        facturingCount={paiementsFacturing.length}
+        saving={savingDeclaration}
+        onClose={() => setShowDeclarationModal(false)}
+        onSubmit={handleDeclarationGroupee}
       />
 
       {ConfirmDialog}

@@ -43,7 +43,7 @@ export async function createPaiement(paiement) {
 
 export async function updatePaiement(id, paiement) {
   const response = await fetch(`${API_URL}/paiements/${id}`, {
-    method: "PUT",
+    method: "PATCH",
     credentials: "include",
     headers: {
       "Content-Type": "application/json",
@@ -58,6 +58,19 @@ export async function deletePaiement(id) {
   const response = await fetch(`${API_URL}/paiements/${id}`, {
     method: "DELETE",
     credentials: "include",
+  });
+
+  return handleResponse(response);
+}
+
+export async function declarerPaiementsGroupe(data) {
+  const response = await fetch(`${API_URL}/paiements/declaration-groupee`, {
+    method: "PATCH",
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
   });
 
   return handleResponse(response);
