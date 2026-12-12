@@ -1,5 +1,5 @@
 import LegalDocument from "./LegalDocument.jsx";
-import privacyText from "./PolitiqueConfidentialite_text.txt?raw";
+import privacyText from "../data/PolitiqueConfidentialite_text.txt?raw";
 
 export default function PolitiqueConfidentialite() {
   return (

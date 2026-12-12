@@ -9,7 +9,6 @@ import {
   Wallet,
   ClipboardList,
   ChartNoAxesCombined,
-  ArrowRight,
   FileText,
   ShieldCheck,
   Heart,
@@ -225,7 +224,7 @@ export default function Home() {
 
               <div className="flex flex-col items-center">
                 <div className="flex flex-col sm:flex-row items-center gap-4 mb-2 mt-16">
-                  <Link to="/login">
+                  <Link to="/prestataires">
                     <Button variant="dark_blue" className="">
                       <List size={19} className="mr-2" />
                       Liste des prestataires
