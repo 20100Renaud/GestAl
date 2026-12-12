@@ -3,11 +3,15 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./context/AuthContext.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import Layout from "./components/layout/Layout.jsx";
-import Consultations from "./pages/Consultations.jsx";
 
+import Home from "./pages/Home.jsx";
 import Login from "./pages/Login.jsx";
+import CGU from "./pages/CGU.jsx";
+import PolitiqueConfidentialite from "./pages/PolitiqueConfidentialite.jsx";
+
 import Dashboard from "./pages/Dashboard.jsx";
 import Users from "./pages/Users.jsx";
+import Consultations from "./pages/Consultations.jsx";
 import Proprietaires from "./pages/Proprietaires.jsx";
 import Animaux from "./pages/Animaux.jsx";
 import Paiements from "./pages/Paiements.jsx";
@@ -17,6 +21,8 @@ import Zonages from "./pages/Zonages.jsx";
 import Prestations from "./pages/Prestations.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
+
+
 export default function App() {
   const { isAuthenticated, user } = useAuth();
 
@@ -24,15 +30,18 @@ export default function App() {
 
   return (
     <Routes>
-      {/* Origin */}
+      {/* Origine */}
+      <Route path="/" element={<Navigate to="/home" replace />} />
+
+      {/* Accueil public */}
       <Route
-        path="/"
+        path="/home"
         element={
-          <Navigate to={isAuthenticated ? defaultPath : "/login"} replace />
+          isAuthenticated ? <Navigate to={defaultPath} replace /> : <Home />
         }
       />
 
-      {/* Login */}
+      {/* Connexion */}
       <Route
         path="/login"
         element={
@@ -40,7 +49,14 @@ export default function App() {
         }
       />
 
-      {/* Protected routes */}
+      {/* Conditions générales */}
+      <Route path="/cgu" element={<CGU />} />
+      <Route
+        path="/politique-confidentialite"
+        element={<PolitiqueConfidentialite />}
+      />
+
+      {/* Routes protégées */}
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
           <Route path="/dashboard" element={<Dashboard />} />
@@ -56,7 +72,7 @@ export default function App() {
         </Route>
       </Route>
 
-      {/* 404 page */}
+      {/* 404 */}
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

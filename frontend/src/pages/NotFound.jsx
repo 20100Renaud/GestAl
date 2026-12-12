@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Home, ArrowLeft, SearchX } from "lucide-react";
+import { Home, ArrowLeft, LogIn } from "lucide-react";
 import { useAuth } from "../context/AuthContext.jsx";
 import Button from "../components/ui/Button.jsx";
 
@@ -10,7 +10,13 @@ export default function NotFound() {
   const defaultPath = user?.role === "ADMIN" ? "/users" : "/dashboard";
 
   function handleHome() {
-    navigate(isAuthenticated ? defaultPath : "/login", {
+    navigate(isAuthenticated ? defaultPath : "/home", {
+      replace: true,
+    });
+  }
+
+  function handleLogin() {
+    navigate("/login", {
       replace: true,
     });
   }
@@ -18,7 +24,6 @@ export default function NotFound() {
   return (
     <main className="min-h-screen flex items-center justify-center bg-blue-50 px-4 py-10">
       <div className="w-full max-w-xl text-center">
-
         <h1 className="text-8xl sm:text-9xl font-bold tracking-tight text-blue-900">
           404
         </h1>
@@ -32,6 +37,7 @@ export default function NotFound() {
           disponible.
         </p>
 
+        {/* Navigation */}
         <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3">
           <Button onClick={() => navigate(-1)} variant="clear_blue">
             <ArrowLeft size={17} className="mr-2" />
@@ -42,6 +48,13 @@ export default function NotFound() {
             <Home size={17} className="mr-2" />
             Retour à l'accueil
           </Button>
+
+          {!isAuthenticated && (
+            <Button onClick={handleLogin} variant="clear_blue">
+              <LogIn size={17} className="mr-2" />
+              Connexion
+            </Button>
+          )}
         </div>
 
         {/* Pied de page */}

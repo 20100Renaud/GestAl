@@ -2,6 +2,7 @@ const variants = {
   primary: "rounded-md bg-blue-600 text-white hover:bg-blue-700 cursor-pointer",
   secondary:
     "rounded-md bg-blue-200 text-blue-800 hover:bg-blue-300 cursor-pointer",
+  dark_blue: "rounded-md bg-blue-950 text-white hover:bg-blue-900 cursor-pointer",
   clear_blue:
     "rounded-md bg-white border border-blue-300 text-blue-700 transition hover:bg-blue-50 cursor-pointer",
   clear_green:
