@@ -36,7 +36,7 @@ export default function Login() {
   }
 
   return (
-    <main className="min-h-screen flex flex-col bg-blue-50 ">
+    <main className="min-h-screen flex flex-col colored-bloc ">
       {/* Header */}
       <PublicHeader variant="tohome" />
 

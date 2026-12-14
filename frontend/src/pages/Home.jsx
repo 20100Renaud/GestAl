@@ -18,7 +18,6 @@ import {
   Clock,
   CheckCircle2,
   FileUser,
-  LogIn,
   List,
 } from "lucide-react";
 
@@ -60,14 +59,14 @@ const professionalFeatures = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white text-blue-950">
+    <main className="min-h-screen text-blue-950">
       {/* HEADER */}
-      <PublicHeader variant="tologin" />
+      <PublicHeader />
 
       {/* HERO */}
-      <section className="overflow-hidden bg-blue-50 px-6 pb-20 pt-8 md:py-28">
+      <section className="overflow-hidden colored-bloc px-6 pb-20 pt-8 md:py-28 border-b border-blue-200">
         <div className="mx-auto max-w-7xl">
-          <div className="grid items-center gap-14 md:grid-cols-2">
+          <div className="grid items-center gap-12 md:grid-cols-2">
             {/* Présentation */}
             <div>
               <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-2 text-sm text-blue-700">
@@ -76,7 +75,7 @@ export default function Home() {
               </span>
 
               <h1 className="max-w-2xl text-4xl font-bold leading-tight text-blue-950 md:text-5xl lg:text-6xl">
-                Gérer les consultations de votre animal
+                Simplifier les consultations
               </h1>
 
               <p className="mt-7 max-w-xl text-base leading-8 text-blue-700">
@@ -122,8 +121,8 @@ export default function Home() {
             </div>
 
             {/* Illustration GestAL */}
-            <div className="hidden sm:block flex justify-center">
-              <div className="w-full max-w-md rounded-3xl border border-blue-200 bg-white p-8 shadow-lg">
+            <div className="hidden sm:flex justify-center">
+              <div className="w-full max-w-md rounded-3xl border border-blue-200 bg-white p-4 sm:p-8 shadow-lg">
                 <div className="mb-8 flex items-center justify-between">
                   <div>
                     <p className="text-sm text-blue-400">Bienvenue sur</p>
@@ -196,12 +195,12 @@ export default function Home() {
       {/* ESPACE CLIENT */}
       <section
         id="espace-client"
-        className="scroll-mt-20 bg-white px-6 py-20 md:py-24"
+        className="scroll-mt-6 sm:scroll-mt-18 px-6 py-20 md:py-24"
       >
         <div className="mx-auto max-w-7xl">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             {/* Présentation client */}
-            <div>
+            <div className="lg:order-2">
               <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-sm text-blue-700">
                 <Heart size={17} />
                 Espace dédié aux propriétaires
@@ -217,9 +216,9 @@ export default function Home() {
                 les consultations de vos animaux.
               </p>
 
-              <p className="mt-4 max-w-xl text-sm leading-7 text-blue-500">
-                Accédez à vos informations depuis votre espace personnel et
-                restez en contact avec votre professionnel.
+              <p className="hidden sm:block mt-4 max-w-xl text-sm leading-7 text-blue-500">
+                En un seul endroit, vous pouvez concerver vos historiques,
+                prendre un rendez-vous et gérer vos données.
               </p>
 
               <div className="flex flex-col items-center">
@@ -234,7 +233,7 @@ export default function Home() {
                   <Link to="/login">
                     <Button variant="clear_blue">
                       Espace client
-                      <LogIn size={19} className="ml-2" />
+                      <CalendarDays size={19} className="ml-2" />
                     </Button>
                   </Link>
                 </div>
@@ -247,14 +246,14 @@ export default function Home() {
 
             {/* Illustration client */}
             <div className="flex justify-center">
-              <div className="w-full max-w-md rounded-3xl border border-blue-200 bg-blue-50 p-8">
+              <div className="w-full max-w-md rounded-3xl border border-blue-200 bg-blue-50 p-4 sm:p-4 sm:p-8">
                 <div className="mb-8 flex items-center justify-between">
                   <div>
                     <p className="text-sm text-blue-400">
                       Votre espace personnel
                     </p>
                     <h3 className="text-2xl font-bold text-blue-950">
-                      Mes informations
+                      Mon compte
                     </h3>
                   </div>
 
@@ -272,7 +271,7 @@ export default function Home() {
                           Mes informations
                         </p>
                         <p className="text-sm text-blue-500">
-                          Gérez vos données
+                          Mettez à jour vos coordonnées
                         </p>
                       </div>
                     </div>
@@ -314,7 +313,7 @@ export default function Home() {
                           Mes rendez-vous
                         </p>
                         <p className="text-sm text-blue-500">
-                          Gérez vos demandes
+                          Choisir le lieu ou le prestataire
                         </p>
                       </div>
                     </div>
@@ -329,7 +328,7 @@ export default function Home() {
       {/* ESPACE PROFESSIONNEL */}
       <section
         id="espace-pro"
-        className="scroll-mt-20 border-t border-blue-200 bg-blue-50 px-6 py-20 md:py-24"
+        className="scroll-mt-6 md:scroll-mt-18 border border-blue-200 colored-bloc px-6 py-20 md:py-24"
       >
         <div className="mx-auto max-w-7xl">
           <div className="grid items-center gap-12 lg:grid-cols-2">
@@ -341,7 +340,7 @@ export default function Home() {
               </span>
 
               <h2 className="max-w-xl text-3xl font-bold leading-tight text-blue-950 md:text-4xl">
-                Simplifiez la gestion de votre activité professionnelle.
+                Centralisez la gestion de votre activité professionnelle.
               </h2>
 
               <p className="mt-6 max-w-xl text-base leading-7 text-blue-600">
@@ -379,7 +378,7 @@ export default function Home() {
 
             {/* Illustration professionnelle */}
             <div className="flex justify-center">
-              <div className="w-full max-w-md rounded-3xl border border-blue-200 bg-white p-8 shadow-sm">
+              <div className="w-full max-w-md rounded-3xl border border-blue-200 bg-white p-4 sm:p-8 shadow-sm">
                 <div className="mb-8 flex items-center justify-between">
                   <div>
                     <p className="text-sm text-blue-400">Votre activité</p>
@@ -454,7 +453,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-t border-blue-200 px-6 py-6">
+      <section className="px-6 py-6">
         <div className="flex flex-col items-center gap-4 mx-auto max-w-7xl ">
           <div className="flex flex-wrap gap-4">
             <Link to="/cgu">

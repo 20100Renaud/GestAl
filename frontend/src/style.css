@@ -11,3 +11,32 @@
   -webkit-appearance: none;
   appearance: none;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Fond général avec filigrane */
+.filigrane-background {
+  position: relative;
+  isolation: isolate;
+  background-color: #fdfdfd;
+}
+
+.filigrane-background::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("/src/assets/images/Bg_Lines.webp");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: auto 100%;
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Couleur des blocs alternatifs */
+.colored-bloc {
+  background-color: rgba(180, 209, 248, 0.3);
+}

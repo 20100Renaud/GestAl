@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, Pause } from "lucide-react";
 
 const SLIDE_DURATION = 4000;
 
@@ -32,17 +32,22 @@ export default function Carousel({ prestataireId }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [elapsedTime, setElapsedTime] = useState(0);
 
+  // Suivant
   const next = () => {
     setCurrentIndex((current) => (current + 1) % album.length);
     setProgress(0);
+    setElapsedTime(0);
   };
 
+  // Précedent
   const previous = () => {
     setCurrentIndex((current) =>
       current === 0 ? album.length - 1 : current - 1,
     );
     setProgress(0);
+    setElapsedTime(0);
   };
 
   // Réinitialisation si le prestataire change
@@ -56,22 +61,37 @@ export default function Carousel({ prestataireId }) {
   useEffect(() => {
     if (isPaused || album.length <= 1) return;
 
-    const startTime = Date.now();
+    const startTime = Date.now() - elapsedTime;
 
     const interval = setInterval(() => {
       const elapsed = Date.now() - startTime;
       const percentage = Math.min(100, (elapsed / SLIDE_DURATION) * 100);
 
       setProgress(percentage);
+      setElapsedTime(elapsed);
 
-      if (percentage >= 100) {
+      if (elapsed >= SLIDE_DURATION) {
         setCurrentIndex((current) => (current + 1) % album.length);
         setProgress(0);
+        setElapsedTime(0);
       }
     }, 50);
 
     return () => clearInterval(interval);
   }, [currentIndex, isPaused, prestataireId]);
+
+  // Pause / Lecture
+  const togglePause = () => {
+    setIsPaused((paused) => {
+      if (paused) {
+        setElapsedTime(SLIDE_DURATION * 0.9);
+        setProgress(90);
+        return false;
+      }
+
+      return true;
+    });
+  };
 
   // Navigation clavier
   useEffect(() => {
@@ -100,20 +120,21 @@ export default function Carousel({ prestataireId }) {
         <img
           src={album[currentIndex]}
           alt={`Photo ${currentIndex + 1}`}
-          className="absolute inset-0 h-full w-full object-contain transition-opacity duration-500"
+          onClick={togglePause}
+          className="absolute inset-0 h-full w-full object-contain transition-opacity duration-500 cursor-pointer"
+          title={
+            isPaused ? "Cliquer pour reprendre" : "Cliquer pour mettre en pause"
+          }
         />
 
         {/* Pause / Lecture */}
         <button
           type="button"
-          onClick={() => {
-            setIsPaused((paused) => !paused);
-            setProgress(0);
-          }}
-          className="absolute btn btn-circle btn-sm left-2 top-2 z-10"
+          onClick={togglePause}
+          className="absolute h-8 w-8 rounded-full left-2 top-2 bg-white/30 z-10 hover:bg-blue-50 cursor-pointer flex justify-center items-center"
           aria-label={isPaused ? "Lire le diaporama" : "Mettre en pause"}
         >
-          {isPaused ? "▶" : "❚❚"}
+          {isPaused ? <Play /> : <Pause />}
         </button>
 
         {/* Compteur */}
@@ -128,7 +149,7 @@ export default function Carousel({ prestataireId }) {
             previous();
             setIsPaused(true);
           }}
-          className="absolute btn btn-circle left-2 top-1/2 z-10 -translate-y-1/2 bg-white/30 text-black hover:bg-gray-200"
+          className="absolute h-12 rounded-full left-2 top-1/2 z-10 -translate-y-1/2 bg-white/30 text-black hover:bg-blue-50 cursor-pointer"
           aria-label="Photo précédente"
         >
           <ChevronLeft size={20} strokeWidth={2.75} />
@@ -141,7 +162,7 @@ export default function Carousel({ prestataireId }) {
             next();
             setIsPaused(true);
           }}
-          className="absolute btn btn-circle right-2 top-1/2 z-10 -translate-y-1/2 bg-white/30 text-black hover:bg-gray-200"
+          className="absolute h-12 rounded-full right-2 top-1/2 z-10 -translate-y-1/2 bg-white/30 text-black hover:bg-blue-50 cursor-pointer"
           aria-label="Photo suivante"
         >
           <ChevronRight size={20} strokeWidth={2.75} />

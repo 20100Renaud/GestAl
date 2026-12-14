@@ -34,8 +34,8 @@ export const prestataire = {
 
   consultations: {
     description:
-      "Je vous accueille pour des consultations adaptées aux besoins de votre animal.",
-    lieu: "Cabinet de consultations GestAL",
+      "Les chevaux sont uniquement manipulés à domicile alors que les chiens, chats et NAC sont préferablement vus en cabinet afin d'avoir une meilleure approche de l'animal en limitant le stress et la territorialité.\n\n" + "Je vous accueille sur rendez-vous à Piffonds du mardi au samedi et à St-Martin-du-Tertre le vendredi.",
+    lieu: "En cabinet et en déplacement",
     tel: "06 60 53 14 55",
     mail: "eqcaetio@gmail.com",
     modalites: "Sur rendez-vous.",

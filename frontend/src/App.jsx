@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 
 import { useAuth } from "./context/AuthContext.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import PublicLayout from "./components/layout/PublicLayout.jsx";
 import Layout from "./components/layout/Layout.jsx";
 
 import Home from "./pages/Home.jsx";
@@ -24,6 +25,7 @@ import Zonages from "./pages/Zonages.jsx";
 import Prestations from "./pages/Prestations.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
+import BackToTop from "./components/BackToTop.jsx";
 
 export default function App() {
   const { isAuthenticated, user } = useAuth();
@@ -33,15 +35,50 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <BackToTop />
+
       <Routes>
         {/* Origine */}
         <Route path="/" element={<Navigate to="/home" replace />} />
 
-        {/* Accueil public */}
+        {/* Publiques */}
         <Route
           path="/home"
           element={
-            isAuthenticated ? <Navigate to={defaultPath} replace /> : <Home />
+            isAuthenticated ? (
+              <Navigate to={defaultPath} replace />
+            ) : (
+              <PublicLayout>
+                <Home />
+              </PublicLayout>
+            )
+          }
+        />
+
+        <Route
+          path="/prestataires"
+          element={
+            <PublicLayout>
+              <Prestataires />
+            </PublicLayout>
+          }
+        />
+
+        <Route
+          path="/prestataires/mj"
+          element={
+            <PublicLayout>
+              <MJ />
+            </PublicLayout>
+          }
+        />
+
+        <Route
+          path="/prestataires/ss"
+          element={
+            <PublicLayout>
+              <SS />
+            </PublicLayout>
           }
         />
 
@@ -49,7 +86,13 @@ export default function App() {
         <Route
           path="/login"
           element={
-            isAuthenticated ? <Navigate to={defaultPath} replace /> : <Login />
+            isAuthenticated ? (
+              <Navigate to={defaultPath} replace />
+            ) : (
+              <PublicLayout>
+                <Login />
+              </PublicLayout>
+            )
           }
         />
 
@@ -59,9 +102,6 @@ export default function App() {
           path="/politique-confidentialite"
           element={<PolitiqueConfidentialite />}
         />
-        <Route path="/prestataires" element={<Prestataires />} />
-        <Route path="/prestataires/mj" element={<MJ />} />
-        <Route path="/prestataires/ss" element={<SS />} />
 
         {/* Routes protégées */}
         <Route element={<ProtectedRoute />}>

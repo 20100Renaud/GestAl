@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import PublicHeader from "../../components/headers/PublicHeader.jsx";
+import PageHeaderRetour from "../../components/headers/PageHeaderRetour";
 import Footer from "../../components/headers/Footer.jsx";
 import Carousel from "../../components/Carousel";
 import Button from "../../components/ui/Button.jsx";
@@ -33,20 +34,15 @@ export default function ProfileTemplate({ prestataire }) {
   } = prestataire;
 
   return (
-    <main className="min-h-screen bg-white text-blue-950">
-      <PublicHeader variant="tologin" />
+    <main className="min-h-screen text-blue-950">
+      <PublicHeader />
+
+      {/* BTN RETOUR */}
+      <PageHeaderRetour to="/prestataires" label="Retour aux prestataires" />
 
       {/* HERO */}
-      <section className="overflow-hidden bg-blue-50 px-6 py-16 md:py-24">
+      <section className="overflow-hidden bg-blue-50 px-6 pb-16 pt-16 colored-bloc border-b border-blue-200">
         <div className="mx-auto max-w-7xl">
-          <Link
-            to="/prestataires"
-            className="mb-10 inline-flex items-center gap-2 text-sm font-medium text-blue-600 transition hover:text-blue-900"
-          >
-            <ArrowLeft size={18} />
-            Retour aux prestataires
-          </Link>
-
           <div className="grid items-center gap-12 md:grid-cols-2">
             {/* Présentation */}
             <div>
@@ -208,7 +204,7 @@ export default function ProfileTemplate({ prestataire }) {
                   Organisons une consultation.
                 </h2>
 
-                <p className="mt-6 leading-8 text-blue-600">
+                <p className="mt-6 leading-8 text-blue-600 whitespace-pre-line">
                   {consultations.description}
                 </p>
 
@@ -221,10 +217,6 @@ export default function ProfileTemplate({ prestataire }) {
                       </Button>
                     </a>
                   )}
-
-                  <Link to="/prestataires">
-                    <Button variant="clear_blue">Voir les prestataires</Button>
-                  </Link>
                 </div>
               </div>
 

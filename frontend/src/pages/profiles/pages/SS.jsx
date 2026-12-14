@@ -19,10 +19,12 @@ export const prestataire = {
   approche: "",
 
   consultations: {
-    description: "",
+    description:
+      "Les chevaux sont uniquement manipulés à domicile alors que les chiens, chats et NAC sont préferablement vus en cabinet afin d'avoir une meilleure approche de l'animal en limitant le stress et la territorialité.\n\n" +
+      "Je vous accueille sur rendez-vous à Piffonds du mardi au samedi.",
     lieu: "En cabinet et en déplacement",
-    tel:"07 49 95 45 38",
-    mail:"seleneschiltz@gmail.com",
+    tel: "07 49 95 45 38",
+    mail: "seleneschiltz@gmail.com",
     modalites: "Sur rendez-vous",
     bookingUrl: "/login",
   },

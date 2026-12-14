@@ -2,17 +2,20 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Users, Heart } from "lucide-react";
 
 import PublicHeader from "../components/headers/PublicHeader.jsx";
+import PageHeaderRetour from "../components/headers/PageHeaderRetour";
 import Footer from "../components/headers/Footer.jsx";
 
 import { prestataires } from "./profiles";
 
 export default function Prestataires() {
   return (
-    <main className="min-h-screen bg-white text-blue-950">
-      <PublicHeader variant="tologin" />
+    <main className="min-h-screen text-blue-950">
+      <PublicHeader />
+      {/* BTN RETOUR */}
+      <PageHeaderRetour to="/home" label="Retour à l'accueil" />
 
       {/* HERO */}
-      <section className="bg-blue-50 px-6 py-6">
+      <section className="colored-bloc px-6 py-6 border-b border-blue-200">
         <div className="mx-auto max-w-7xl">
           <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-2 text-sm text-blue-700">
             <Heart size={17} />
