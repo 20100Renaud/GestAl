@@ -8,8 +8,9 @@ datasource db {
 }
 
 enum UserRole {
-  CLIENT
   ADMIN
+  CLIENT
+  PRO
 }
 
 model T_Users {

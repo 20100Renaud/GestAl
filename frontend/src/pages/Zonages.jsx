@@ -4,12 +4,14 @@ import ZonageModal from "../components/modals/Zonages_Modal.jsx";
 import ErrorModal from "../components/alerts/ErrorModal.jsx";
 import useConfirm from "../hooks/useConfirm.jsx";
 import { CardZonage } from "../components/ui/Card.jsx";
+import { Vide } from "../components/ui/Table.jsx";
 import {
   getZonages,
   createZonage,
   updateZonage,
   deleteZonage,
 } from "../api/zonages.js";
+
 
 const emptyForm = {
   Nom_Zonage: "",

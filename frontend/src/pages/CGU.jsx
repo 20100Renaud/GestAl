@@ -1,5 +1,5 @@
 import LegalDocument from "./LegalDocument.jsx";
-import cguText from "../data/CGU_text.txt?raw";
+import cguText from "../data/CGU.txt?raw";
 
 export default function CGU() {
   return (
