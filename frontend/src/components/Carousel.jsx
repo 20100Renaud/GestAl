@@ -131,10 +131,14 @@ export default function Carousel({ prestataireId }) {
         <button
           type="button"
           onClick={togglePause}
-          className="absolute h-8 w-8 rounded-full left-2 top-2 bg-white/30 z-10 hover:bg-blue-50 cursor-pointer flex justify-center items-center"
+          className="absolute h-8 w-8 rounded-full left-2 top-2 bg-black/60 z-10 hover:bg-black/70 cursor-pointer flex justify-center items-center text-white"
           aria-label={isPaused ? "Lire le diaporama" : "Mettre en pause"}
         >
-          {isPaused ? <Play /> : <Pause />}
+          {isPaused ? (
+            <Play size={16} strokeWidth={2.75} />
+          ) : (
+            <Pause size={18} strokeWidth={2.75} />
+          )}
         </button>
 
         {/* Compteur */}
@@ -149,7 +153,7 @@ export default function Carousel({ prestataireId }) {
             previous();
             setIsPaused(true);
           }}
-          className="absolute h-12 rounded-full left-2 top-1/2 z-10 -translate-y-1/2 bg-white/30 text-black hover:bg-blue-50 cursor-pointer"
+          className="absolute h-12 rounded-full left-2 top-1/2 z-10 -translate-y-1/2 text-white bg-black/60 hover:bg-black/70 cursor-pointer"
           aria-label="Photo précédente"
         >
           <ChevronLeft size={20} strokeWidth={2.75} />
@@ -162,7 +166,7 @@ export default function Carousel({ prestataireId }) {
             next();
             setIsPaused(true);
           }}
-          className="absolute h-12 rounded-full right-2 top-1/2 z-10 -translate-y-1/2 bg-white/30 text-black hover:bg-blue-50 cursor-pointer"
+          className="absolute h-12 rounded-full right-2 top-1/2 z-10 -translate-y-1/2 text-white bg-black/60 hover:bg-black/70 cursor-pointer"
           aria-label="Photo suivante"
         >
           <ChevronRight size={20} strokeWidth={2.75} />

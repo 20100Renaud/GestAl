@@ -75,7 +75,7 @@ export default function Home() {
               </span>
 
               <h1 className="max-w-2xl text-4xl font-bold leading-tight text-blue-950 md:text-5xl lg:text-6xl">
-                Simplifier les consultations
+                Simplifier vos consultations
               </h1>
 
               <p className="mt-7 max-w-xl text-base leading-8 text-blue-700">
@@ -233,7 +233,7 @@ export default function Home() {
                   <Link to="/Planning">
                     <Button variant="clear_blue">
                       <CalendarDays size={19} className="mr-2" />
-                      Voir le planning
+                      Voir l'agenda
                     </Button>
                   </Link>
                 </div>
@@ -253,7 +253,7 @@ export default function Home() {
                       Votre espace personnel
                     </p>
                     <h3 className="text-2xl font-bold text-blue-950">
-                      Mon compte
+                      Propriétaire
                     </h3>
                   </div>
 

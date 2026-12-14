@@ -210,7 +210,7 @@ export default function AnimauxModal({
                       </>
                     ) : (
                       <>
-                        <span>Plus</span>
+                        <span>+3</span>
                         <ChevronDown size={18} />
                       </>
                     )}
