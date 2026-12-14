@@ -30,7 +30,7 @@ html {
   background-image: url("/src/assets/images/Bg_Lines.webp");
   background-repeat: no-repeat;
   background-position: center center;
-  background-size: auto 100%;
+  background-size: cover;
   opacity: 0.1;
   pointer-events: none;
   z-index: -1;

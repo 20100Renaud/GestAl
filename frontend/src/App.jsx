@@ -7,11 +7,15 @@ import Layout from "./components/layout/Layout.jsx";
 
 import Home from "./pages/Home.jsx";
 import Login from "./pages/Login.jsx";
-import CGU from "./pages/CGU.jsx";
-import PolitiqueConfidentialite from "./pages/PolitiqueConfidentialite.jsx";
 import Prestataires from "./pages/Prestataires.jsx";
+import Planning from "./pages/Planning.jsx";
+
+
 import MJ from "./pages/profiles/pages/MJ.jsx";
 import SS from "./pages/profiles/pages/SS.jsx";
+import CGU from "./pages/CGU.jsx";
+import PolitiqueConfidentialite from "./pages/PolitiqueConfidentialite.jsx";
+
 
 import Dashboard from "./pages/Dashboard.jsx";
 import Users from "./pages/Users.jsx";
@@ -60,6 +64,15 @@ export default function App() {
           element={
             <PublicLayout>
               <Prestataires />
+            </PublicLayout>
+          }
+        />
+
+        <Route
+          path="/planning"
+          element={
+            <PublicLayout>
+              <Planning />
             </PublicLayout>
           }
         />

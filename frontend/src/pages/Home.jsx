@@ -230,10 +230,10 @@ export default function Home() {
                     </Button>
                   </Link>
 
-                  <Link to="/login">
+                  <Link to="/Planning">
                     <Button variant="clear_blue">
-                      Espace client
-                      <CalendarDays size={19} className="ml-2" />
+                      <CalendarDays size={19} className="mr-2" />
+                      Voir le planning
                     </Button>
                   </Link>
                 </div>

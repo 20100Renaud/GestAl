@@ -1,6 +1,4 @@
-import { Link } from "react-router-dom";
 import {
-  ArrowLeft,
   ArrowRight,
   Heart,
   GraduationCap,
@@ -35,6 +33,7 @@ export default function ProfileTemplate({ prestataire }) {
 
   return (
     <main className="min-h-screen text-blue-950">
+      {/* HEADER */}
       <PublicHeader />
 
       {/* BTN RETOUR */}
