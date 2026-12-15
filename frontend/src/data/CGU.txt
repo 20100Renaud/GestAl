@@ -1,0 +1,67 @@
+ARTICLE 1 – Objet
+
+Les présentes Conditions Générales d'Utilisation définissent les modalités d'utilisation de l'application GestAL.
+
+GestAL est une application destinée à faciliter la gestion administrative, le suivi des activités et l'organisation des informations des utilisateurs.
+
+ARTICLE 2 – Accès au service
+
+L'application GestAL est accessible aux utilisateurs disposant d'un compte.
+
+Chaque utilisateur s'engage à fournir des informations exactes lors de son inscription.
+
+L'utilisateur est responsable de la confidentialité de ses identifiants de connexion.
+
+ARTICLE 3 – Création et gestion du compte
+
+La création d'un compte nécessite la communication de certaines informations personnelles.
+
+L'utilisateur s'engage à :
+
+Fournir des informations exactes et à jour.
+Ne pas communiquer ses identifiants à des tiers.
+Informer l'administrateur en cas d'utilisation frauduleuse de son compte.
+
+ARTICLE 4 – Utilisation de l'application
+
+L'utilisateur s'engage à utiliser GestAL conformément à sa destination.
+
+Il est notamment interdit :
+
+D'utiliser l'application à des fins frauduleuses.
+De perturber le fonctionnement du service.
+De tenter d'accéder aux données d'autres utilisateurs sans autorisation.
+
+ARTICLE 5 – Données personnelles
+
+Les données personnelles collectées dans le cadre de l'utilisation de GestAL sont traitées conformément à la politique de confidentialité de l'application.
+
+L'utilisateur dispose des droits prévus par la réglementation applicable en matière de protection des données personnelles.
+
+ARTICLE 6 – Disponibilité du service
+
+GestAL s'efforce de garantir l'accessibilité de son application.
+
+Toutefois, des interruptions peuvent survenir notamment pour des raisons de maintenance, de mise à jour ou de problèmes techniques.
+
+ARTICLE 7 – Responsabilité
+
+L'éditeur de GestAL met en œuvre les moyens raisonnables pour assurer le bon fonctionnement de l'application.
+
+L'utilisateur reste responsable de l'utilisation qu'il fait des informations et fonctionnalités mises à sa disposition.
+
+ARTICLE 8 – Modification des conditions
+
+Les présentes conditions peuvent être modifiées à tout moment afin de tenir compte des évolutions de l'application ou de la réglementation.
+
+Les utilisateurs seront informés des modifications importantes.
+
+ARTICLE 9 – Propriété intellectuelle
+
+Les éléments composant l'application GestAL, notamment son interface, son identité graphique et ses fonctionnalités, sont protégés par les dispositions applicables en matière de propriété intellectuelle.
+
+Toute reproduction non autorisée est interdite.
+
+ARTICLE 10 – Contact
+
+Pour toute question concernant les présentes Conditions Générales d'Utilisation, l'utilisateur peut contacter l'administrateur de GestAL par les moyens de contact mis à disposition dans l'application.

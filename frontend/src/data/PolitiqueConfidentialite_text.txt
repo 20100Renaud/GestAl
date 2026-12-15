@@ -1,0 +1,95 @@
+ARTICLE 1 – Objet
+
+La présente politique de confidentialité décrit les modalités de collecte, d'utilisation, de conservation et de protection des données personnelles des utilisateurs de l'application GestAL.
+
+Elle vise à informer les utilisateurs conformément au Règlement Général sur la Protection des Données (RGPD).
+
+ARTICLE 2 – Responsable du traitement
+
+Le responsable du traitement des données personnelles est l'éditeur de l'application GestAL.
+
+Les coordonnées du responsable du traitement doivent être communiquées aux utilisateurs par les moyens de contact prévus dans l'application.
+
+ARTICLE 3 – Données collectées
+
+Dans le cadre de son fonctionnement, GestAL peut collecter différentes catégories de données :
+
+Nom et prénom.
+Adresse électronique.
+Numéro de téléphone.
+Informations relatives au compte utilisateur.
+Données nécessaires à la gestion des activités.
+Informations relatives à l'utilisation de l'application.
+
+Seules les données nécessaires au fonctionnement des services doivent être collectées.
+
+ARTICLE 4 – Finalités du traitement
+
+Les données personnelles sont utilisées notamment pour :
+
+La création et la gestion des comptes.
+L'authentification des utilisateurs.
+La gestion administrative.
+Le suivi des activités.
+La communication avec les utilisateurs.
+L'amélioration des fonctionnalités de l'application.
+La sécurisation des services.
+
+ARTICLE 5 – Base légale des traitements
+
+Les traitements de données personnelles reposent, selon leur finalité, sur :
+
+L'exécution du contrat ou des mesures précontractuelles.
+Le respect d'obligations légales.
+L'intérêt légitime du responsable du traitement.
+Le consentement de l'utilisateur lorsque celui-ci est requis.
+
+ARTICLE 6 – Conservation des données
+
+Les données personnelles sont conservées pendant une durée limitée, proportionnée aux finalités pour lesquelles elles sont collectées.
+
+À l'issue de cette durée, elles sont supprimées ou archivées conformément aux obligations légales applicables.
+
+ARTICLE 7 – Destinataires des données
+
+Les données personnelles sont accessibles uniquement aux personnes habilitées dans le cadre de leurs fonctions.
+
+Elles peuvent également être communiquées aux prestataires techniques intervenant dans le fonctionnement de GestAL, dans la limite de leurs missions.
+
+ARTICLE 8 – Sécurité des données
+
+GestAL met en œuvre des mesures techniques et organisationnelles destinées à protéger les données personnelles contre :
+
+Les accès non autorisés.
+La perte accidentelle.
+La divulgation non autorisée.
+L'altération ou la destruction des données.
+
+ARTICLE 9 – Droits des utilisateurs
+
+Conformément au RGPD, les utilisateurs disposent notamment des droits suivants :
+
+Droit d'accès à leurs données.
+Droit de rectification.
+Droit à l'effacement.
+Droit à la limitation du traitement.
+Droit d'opposition.
+Droit à la portabilité lorsque celui-ci est applicable.
+
+Les utilisateurs peuvent exercer leurs droits auprès du responsable du traitement.
+
+ARTICLE 10 – Cookies et traceurs
+
+L'application peut utiliser des cookies ou autres traceurs nécessaires à son fonctionnement.
+
+Lorsque des traceurs soumis au consentement sont utilisés, celui-ci est recueilli conformément à la réglementation applicable.
+
+ARTICLE 11 – Modification de la politique
+
+La présente politique de confidentialité peut être mise à jour afin de tenir compte des évolutions légales, réglementaires ou techniques.
+
+Les utilisateurs sont invités à consulter régulièrement cette page.
+
+ARTICLE 12 – Contact
+
+Pour toute question relative à la protection des données personnelles ou pour exercer leurs droits, les utilisateurs peuvent contacter le responsable du traitement via les coordonnées communiquées dans l'application GestAL.

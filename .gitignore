@@ -24,7 +24,6 @@ dist-ssr
 
 backend/prisma/seed.js
 README_Perso.md
-*.txt
 .env
 .env.*
 !.env.example
