@@ -1,3 +1,15 @@
+import { IS_DEMO } from "../config.js";
+
+import {
+  getDemoAnimaux,
+  getDemoAnimal,
+  createDemoAnimal,
+  updateDemoAnimal,
+  deleteDemoAnimal,
+} from "../demo/demoAnimaux.js";
+
+import { getDemoUser, isDemoAuthenticated } from "../demo/demoAuth.js";
+
 const API_URL = import.meta.env.VITE_API_URL;
 
 async function handleResponse(response) {
@@ -10,9 +22,26 @@ async function handleResponse(response) {
   return data;
 }
 
+function getCurrentDemoUserId() {
+  if (!isDemoAuthenticated()) {
+    throw new Error("Utilisateur DEMO non authentifié.");
+  }
+
+  const user = getDemoUser();
+
+  if (!user) {
+    throw new Error("Utilisateur DEMO introuvable.");
+  }
+
+  return user.ID_User;
+}
+
 export async function getAnimaux() {
+  if (IS_DEMO) {
+    return getDemoAnimaux(getCurrentDemoUserId());
+  }
+
   const response = await fetch(`${API_URL}/animaux`, {
-    method: "GET",
     credentials: "include",
   });
 
@@ -20,8 +49,11 @@ export async function getAnimaux() {
 }
 
 export async function getAnimal(id) {
+  if (IS_DEMO) {
+    return getDemoAnimal(id, getCurrentDemoUserId());
+  }
+
   const response = await fetch(`${API_URL}/animaux/${id}`, {
-    method: "GET",
     credentials: "include",
   });
 
@@ -29,12 +61,14 @@ export async function getAnimal(id) {
 }
 
 export async function createAnimal(animal) {
+  if (IS_DEMO) {
+    return createDemoAnimal(animal, getCurrentDemoUserId());
+  }
+
   const response = await fetch(`${API_URL}/animaux`, {
     method: "POST",
     credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(animal),
   });
 
@@ -42,12 +76,14 @@ export async function createAnimal(animal) {
 }
 
 export async function updateAnimal(id, animal) {
+  if (IS_DEMO) {
+    return updateDemoAnimal(id, animal, getCurrentDemoUserId());
+  }
+
   const response = await fetch(`${API_URL}/animaux/${id}`, {
     method: "PUT",
     credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(animal),
   });
 
@@ -55,6 +91,10 @@ export async function updateAnimal(id, animal) {
 }
 
 export async function deleteAnimal(id) {
+  if (IS_DEMO) {
+    return deleteDemoAnimal(id, getCurrentDemoUserId());
+  }
+
   const response = await fetch(`${API_URL}/animaux/${id}`, {
     method: "DELETE",
     credentials: "include",

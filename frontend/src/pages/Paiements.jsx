@@ -118,6 +118,11 @@ export default function Paiements() {
           year: "numeric",
         }),
       );
+    } else if (statut === "a-declarer") {
+      setFilterPaiement("a-declarer");
+      setSearch("À déclarer");
+      setFilterCurrentYear(false);
+      setFilterCurrentMonth(false);
     }
 
     if (statut) {

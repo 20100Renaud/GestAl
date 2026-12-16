@@ -35,20 +35,20 @@ model T_Users {
 }
 
 model T_Proprietaires {
-  ID_Proprietaire       String   @id @default(uuid())
-  ID_User               String
-  Date_User             DateTime @default(now())
-  Raison_sociale        String   @default("Particulier")
-  Etablissement         String?
-  Siret_Proprietaire    String?
-  Civilite_Proprietaire String?
-  Nom_Proprietaire      String
-  Prenom_Proprietaire   String
-  Email_Proprietaire    String
-  Adresse_Proprietaire  String
-  Ville_Proprietaire    String
-  CP_Proprietaire       String
-  Tel_Proprietaire      String
+  ID_Proprietaire          String   @id @default(uuid())
+  ID_User                  String
+  Date_User                DateTime @default(now())
+  Raison_sociale           String   @default("Particulier")
+  Etablissement            String?
+  Siret_Proprietaire       String?
+  Civilite_Proprietaire    String?
+  Nom_Proprietaire         String
+  Prenom_Proprietaire      String
+  Email_Proprietaire       String
+  Adresse_Proprietaire     String
+  Ville_Proprietaire       String
+  CP_Proprietaire          String
+  Tel_Proprietaire         String
   Commentaire_Proprietaire String?
 
   User_Proprietaires T_Users @relation(fields: [ID_User], references: [ID_User], onDelete: Cascade)
@@ -103,12 +103,12 @@ model T_Consultations {
   ID_Animal       String
   ID_Tarif        String
 
-  Quantite_Consultation    Decimal @default(1)
-  Motif_Consultation       String
-  Description_Consultation String
-  Commentaire_Consultation String?
+  Quantite_Consultation      Decimal   @default(1)
+  Motif_Consultation         String
+  Description_Consultation   String
+  Commentaire_Consultation   String?
   Preconisation_Consultation String?
-  Date_Edition_Consultation DateTime?
+  Date_Edition_Consultation  DateTime?
 
   Prestation_Consultation T_Prestations @relation(fields: [ID_Prestation], references: [ID_Prestation], onDelete: Cascade)
 

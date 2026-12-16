@@ -1,4 +1,18 @@
+import { IS_DEMO } from "../config.js";
+
+import {
+  getDemoProprietaires,
+  getDemoProprietaire,
+  createDemoProprietaire,
+  updateDemoProprietaire,
+  deleteDemoProprietaire,
+} from "../demo/demoProprietaires.js";
+
 const API_URL = import.meta.env.VITE_API_URL;
+
+// --------------------------------------------------
+// HELPERS
+// --------------------------------------------------
 
 async function handleResponse(response) {
   const data = await response.json().catch(() => ({}));
@@ -10,9 +24,16 @@ async function handleResponse(response) {
   return data;
 }
 
+// --------------------------------------------------
+// GET ALL
+// --------------------------------------------------
+
 export async function getProprietaires() {
+  if (IS_DEMO) {
+    return getDemoProprietaires();
+  }
+
   const response = await fetch(`${API_URL}/proprietaires`, {
-    method: "GET",
     credentials: "include",
   });
 
@@ -21,46 +42,90 @@ export async function getProprietaires() {
   return data.proprietaires;
 }
 
+// --------------------------------------------------
+// GET BY ID
+// --------------------------------------------------
+
 export async function getProprietaire(id) {
-  const response = await fetch(`${API_URL}/proprietaires/${id}`, {
-    method: "GET",
-    credentials: "include",
-  });
+  if (IS_DEMO) {
+    return getDemoProprietaire(id);
+  }
+
+  const response = await fetch(
+    `${API_URL}/proprietaires/${encodeURIComponent(id)}`,
+    {
+      credentials: "include",
+    },
+  );
 
   return handleResponse(response);
 }
 
-export async function createProprietaire(data) {
+// --------------------------------------------------
+// CREATE
+// --------------------------------------------------
+
+export async function createProprietaire(proprietaireData) {
+  if (IS_DEMO) {
+    return createDemoProprietaire(proprietaireData);
+  }
+
   const response = await fetch(`${API_URL}/proprietaires`, {
     method: "POST",
     credentials: "include",
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(data),
+    body: JSON.stringify(proprietaireData),
   });
 
   return handleResponse(response);
 }
 
-export async function updateProprietaire(id, data) {
-  const response = await fetch(`${API_URL}/proprietaires/${id}`, {
-    method: "PUT",
-    credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
+// --------------------------------------------------
+// UPDATE
+// --------------------------------------------------
+
+export async function updateProprietaire(id, proprietaireData) {
+  if (IS_DEMO) {
+    return updateDemoProprietaire(id, proprietaireData);
+  }
+
+  const response = await fetch(
+    `${API_URL}/proprietaires/${encodeURIComponent(id)}`,
+    {
+      method: "PUT",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(proprietaireData),
     },
-    body: JSON.stringify(data),
-  });
+  );
 
   return handleResponse(response);
 }
+
+// --------------------------------------------------
+// DELETE
+// --------------------------------------------------
 
 export async function deleteProprietaire(id) {
-  const response = await fetch(`${API_URL}/proprietaires/${id}`, {
-    method: "DELETE",
-    credentials: "include",
-  });
+  if (IS_DEMO) {
+    return deleteDemoProprietaire(id);
+  }
 
-  return handleResponse(response);
+  const response = await fetch(
+    `${API_URL}/proprietaires/${encodeURIComponent(id)}`,
+    {
+      method: "DELETE",
+      credentials: "include",
+    },
+  );
+
+  if (!response.ok) {
+    return handleResponse(response);
+  }
+
+  return null;
 }

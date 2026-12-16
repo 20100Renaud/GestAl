@@ -34,7 +34,7 @@ import app from "../app.js";
 
 const testUser = {
   ID_User: "user-test-1",
-  Role_User: "CLIENT",
+  Role_User: "PRO",
   Email_User: "test@example.com",
   Prenom_User: "Camille",
   Nom_User: "Test",
@@ -60,7 +60,7 @@ describe("Intégration de l'authentification", () => {
       expect(response.body.message).toBe("Login successful");
       expect(response.body.user).toMatchObject({
         id: "user-test-1",
-        role: "CLIENT",
+        role: "PRO",
         email: "test@example.com",
         firstName: "Camille",
         lastName: "Test",
@@ -131,7 +131,7 @@ describe("Intégration de l'authentification", () => {
 
       expect(jwt.verify(token, process.env.JWT_SECRET)).toMatchObject({
         userId: "user-test-1",
-        role: "CLIENT",
+        role: "PRO",
       });
     });
   });
@@ -159,7 +159,7 @@ describe("Intégration de l'authentification", () => {
       const token = jwt.sign(
         {
           userId: "user-test-1",
-          role: "CLIENT",
+          role: "PRO",
         },
         process.env.JWT_SECRET,
         { expiresIn: "60m" },
@@ -167,7 +167,7 @@ describe("Intégration de l'authentification", () => {
 
       findUnique.mockResolvedValue({
         ID_User: "user-test-1",
-        Role_User: "CLIENT",
+        Role_User: "PRO",
         Email_User: "test@example.com",
         Prenom_User: "Camille",
         Nom_User: "Test",
@@ -186,7 +186,7 @@ describe("Intégration de l'authentification", () => {
       expect(response.status).toBe(200);
       expect(response.body.user).toMatchObject({
         id: "user-test-1",
-        role: "CLIENT",
+        role: "PRO",
         email: "test@example.com",
         firstName: "Camille",
         lastName: "Test",
@@ -203,7 +203,7 @@ describe("Intégration de l'authentification", () => {
       const token = jwt.sign(
         {
           userId: "user-inexistant",
-          role: "CLIENT",
+          role: "PRO",
         },
         process.env.JWT_SECRET,
         { expiresIn: "60m" },

@@ -25,7 +25,7 @@ const emptyForm = {
   Ville_User: "",
   CP_User: "",
   Tel_User: "",
-  Role_User: "CLIENT",
+  Role_User: "PRO",
   password: "",
 };
 
@@ -48,7 +48,7 @@ export default function Users() {
       setLoading(true);
 
       const data = await getUsers();
-      setUsers(data.users);
+      setUsers(data?.users ?? []);
     } catch (err) {
       notify(err.message, "error");
     } finally {
@@ -81,7 +81,7 @@ export default function Users() {
       Ville_User: user.Ville_User ?? "",
       CP_User: user.CP_User ?? "",
       Tel_User: user.Tel_User ?? "",
-      Role_User: user.Role_User ?? "CLIENT",
+      Role_User: user.Role_User ?? "PRO",
       password: "",
     });
 

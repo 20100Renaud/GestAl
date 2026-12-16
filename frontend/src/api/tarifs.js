@@ -1,3 +1,14 @@
+import { IS_DEMO } from "../config.js";
+
+import {
+  getDemoTarifs,
+  getDemoTarif,
+  createDemoTarif,
+  updateDemoTarif,
+  deleteDemoTarif,
+  copyDemoTarifs,
+} from "../demo/demoTarifs.js";
+
 const API_URL = import.meta.env.VITE_API_URL;
 
 async function handleResponse(response) {
@@ -10,10 +21,13 @@ async function handleResponse(response) {
   return data;
 }
 
-// Read all
+// GET ALL
 export async function getTarifs() {
+  if (IS_DEMO) {
+    return getDemoTarifs();
+  }
+
   const response = await fetch(`${API_URL}/tarifs`, {
-    method: "GET",
     credentials: "include",
   });
 
@@ -22,18 +36,25 @@ export async function getTarifs() {
   return data.tarifs;
 }
 
-// Read by ID
+// GET BY ID
 export async function getTarif(id) {
+  if (IS_DEMO) {
+    return getDemoTarif(id);
+  }
+
   const response = await fetch(`${API_URL}/tarifs/${id}`, {
-    method: "GET",
     credentials: "include",
   });
 
   return handleResponse(response);
 }
 
-// Create
+// CREATE
 export async function createTarif(tarif) {
+  if (IS_DEMO) {
+    return createDemoTarif(tarif);
+  }
+
   const response = await fetch(`${API_URL}/tarifs`, {
     method: "POST",
     credentials: "include",
@@ -46,8 +67,12 @@ export async function createTarif(tarif) {
   return handleResponse(response);
 }
 
-// Update
+// UPDATE
 export async function updateTarif(id, tarif) {
+  if (IS_DEMO) {
+    return updateDemoTarif(id, tarif);
+  }
+
   const response = await fetch(`${API_URL}/tarifs/${id}`, {
     method: "PUT",
     credentials: "include",
@@ -60,8 +85,12 @@ export async function updateTarif(id, tarif) {
   return handleResponse(response);
 }
 
-// Delete
+// DELETE
 export async function deleteTarif(id) {
+  if (IS_DEMO) {
+    return deleteDemoTarif(id);
+  }
+
   const response = await fetch(`${API_URL}/tarifs/${id}`, {
     method: "DELETE",
     credentials: "include",
@@ -74,8 +103,12 @@ export async function deleteTarif(id) {
   return null;
 }
 
-// Copy selected tarifs
+// COPY
 export async function copyTarifs(sourceYear, targetYear, tarifIds) {
+  if (IS_DEMO) {
+    return copyDemoTarifs(sourceYear, targetYear, tarifIds);
+  }
+
   const response = await fetch(`${API_URL}/tarifs/copy`, {
     method: "POST",
     credentials: "include",

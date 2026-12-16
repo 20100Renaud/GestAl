@@ -72,7 +72,7 @@ export default function Sidebar({ onNavigate, onOpenProfile, onLogout }) {
     }
 
     if (item.clientOnly) {
-      return user?.role === "CLIENT";
+      return user?.role === "PRO";
     }
 
     return true;
@@ -109,7 +109,7 @@ export default function Sidebar({ onNavigate, onOpenProfile, onLogout }) {
 
       <div className="mt-auto p-4 border-t border-white/10">
         <div className="flex items-center justify-between gap-2">
-          {user?.role === "CLIENT" && (
+          {user?.role === "PRO" && (
             <button
               type="button"
               onClick={onOpenProfile}
@@ -119,7 +119,8 @@ export default function Sidebar({ onNavigate, onOpenProfile, onLogout }) {
             >
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold">
-                  {user?.firstName} {user?.lastName}
+                  {user?.firstName ?? user?.Prenom_User}{" "}
+                  {user?.lastName ?? user?.Nom_User}
                 </p>
               </div>
 

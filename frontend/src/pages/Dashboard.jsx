@@ -190,6 +190,15 @@ export default function Dashboard() {
     (paiement) => !getEncashmentDate(paiement),
   );
 
+  const paiementsEnAttenteDeclaration = paiements.filter(
+    (paiement) => paiement.Date_Encaissement && !paiement.Date_Declaration,
+  );
+
+  const montantEnAttenteDeclaration = paiementsEnAttenteDeclaration.reduce(
+    (total, paiement) => total + parseAmount(paiement.Montant_Paiement),
+    0,
+  );
+
   const montantEnAttenteEncaissement = paiementsEnAttenteEncaissement.reduce(
     (total, paiement) => total + parseAmount(paiement.Montant_Paiement),
     0,
@@ -309,6 +318,27 @@ export default function Dashboard() {
           subtitleColor="text-purple-500"
           secondaryValueColor="text-purple-700"
           secondarySubtitleColor="text-purple-400"
+        />
+        
+        <CardDashboard
+          title="À DÉCLARER"
+          value={loading ? "…" : paiementsEnAttenteDeclaration.length}
+          subtitle={
+            loading
+              ? "paiement"
+              : pluralize(paiementsEnAttenteDeclaration.length, "paiement")
+          }
+          secondaryValue={
+            loading ? "…" : formatCurrency(montantEnAttenteDeclaration)
+          }
+          secondarySubtitle="à déclarer"
+          onCardClick={() => navigate("/paiements?statut=a-declarer")}
+          borderColor="border-t-orange-600"
+          titleColor="text-orange-700"
+          valueColor="text-orange-900"
+          subtitleColor="text-orange-500"
+          secondaryValueColor="text-orange-700"
+          secondarySubtitleColor="text-orange-400"
         />
       </div>
 

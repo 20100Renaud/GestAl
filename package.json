@@ -4,9 +4,10 @@
   "scripts": {
     "dev": "exec node scripts/dev.js",
     "docker": "docker compose up",
+    "stop": "docker compose down",
     "backend": "npm --prefix backend run dev",
-    "frontend": "npm --prefix frontend run dev",
-    "stop": "docker compose down"
+    "studio": "npm --prefix backend run studio",
+    "frontend": "npm --prefix frontend run dev"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"

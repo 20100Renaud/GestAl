@@ -1,3 +1,13 @@
+import { IS_DEMO } from "../config.js";
+
+import {
+  getDemoConsultations,
+  getDemoConsultation,
+  createDemoConsultation,
+  updateDemoConsultation,
+  deleteDemoConsultation,
+} from "../demo/demoConsultations.js";
+
 const API_URL = import.meta.env.VITE_API_URL;
 
 async function handleResponse(response) {
@@ -10,9 +20,14 @@ async function handleResponse(response) {
   return data;
 }
 
+// --------------------------------------------------
+// GET
+// --------------------------------------------------
+
 export async function getConsultations() {
+  if (IS_DEMO) return getDemoConsultations();
+
   const response = await fetch(`${API_URL}/consultations`, {
-    method: "GET",
     credentials: "include",
   });
 
@@ -20,15 +35,22 @@ export async function getConsultations() {
 }
 
 export async function getConsultation(id) {
+  if (IS_DEMO) return getDemoConsultation(id);
+
   const response = await fetch(`${API_URL}/consultations/${id}`, {
-    method: "GET",
     credentials: "include",
   });
 
   return handleResponse(response);
 }
 
+// --------------------------------------------------
+// CREATE
+// --------------------------------------------------
+
 export async function createConsultation(data) {
+  if (IS_DEMO) return createDemoConsultation(data);
+
   const response = await fetch(`${API_URL}/consultations`, {
     method: "POST",
     credentials: "include",
@@ -41,7 +63,12 @@ export async function createConsultation(data) {
   return handleResponse(response);
 }
 
+// --------------------------------------------------
+// UPDATE
+// --------------------------------------------------
+
 export async function updateConsultation(id, data) {
+  if (IS_DEMO) return updateDemoConsultation(id, data);
 
   const response = await fetch(`${API_URL}/consultations/${id}`, {
     method: "PUT",
@@ -55,7 +82,13 @@ export async function updateConsultation(id, data) {
   return handleResponse(response);
 }
 
+// --------------------------------------------------
+// DELETE
+// --------------------------------------------------
+
 export async function deleteConsultation(id) {
+  if (IS_DEMO) return deleteDemoConsultation(id);
+
   const response = await fetch(`${API_URL}/consultations/${id}`, {
     method: "DELETE",
     credentials: "include",

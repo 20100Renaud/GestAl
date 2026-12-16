@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 import prisma from "../lib/prisma.js";
 
-const ALLOWED_ROLES = ["CLIENT", "ADMIN"];
+const ALLOWED_ROLES = ["ADMIN", "CLIENT", "PRO"];
 
 const USER_FIELDS = {
   Civilite_User: "Civilite_User",
@@ -110,7 +110,7 @@ export async function getUsers(req, res) {
   try {
     const users = await prisma.t_Users.findMany({
       where: {
-        Role_User: "CLIENT",
+        Role_User: "PRO",
       },
       select: SAFE_USER_SELECT,
       orderBy: {
@@ -190,7 +190,7 @@ export async function createUser(req, res) {
     const user = await prisma.t_Users.create({
       data: {
         ...data,
-        Role_User: body.Role_User ?? "CLIENT",
+        Role_User: body.Role_User ?? "PRO",
         Password_Hash_User: passwordHash,
       },
       select: SAFE_USER_SELECT,

@@ -1,3 +1,13 @@
+import { IS_DEMO } from "../config.js";
+
+import {
+  getDemoPrestations,
+  getDemoPrestation,
+  createDemoPrestation,
+  updateDemoPrestation,
+  deleteDemoPrestation,
+} from "../demo/demoPrestations.js";
+
 const API_URL = import.meta.env.VITE_API_URL;
 
 async function handleResponse(response) {
@@ -11,8 +21,9 @@ async function handleResponse(response) {
 }
 
 export async function getPrestations() {
+  if (IS_DEMO) return getDemoPrestations();
+
   const response = await fetch(`${API_URL}/prestations`, {
-    method: "GET",
     credentials: "include",
   });
 
@@ -20,8 +31,9 @@ export async function getPrestations() {
 }
 
 export async function getPrestation(id) {
+  if (IS_DEMO) return getDemoPrestation(id);
+
   const response = await fetch(`${API_URL}/prestations/${id}`, {
-    method: "GET",
     credentials: "include",
   });
 
@@ -29,12 +41,12 @@ export async function getPrestation(id) {
 }
 
 export async function createPrestation(data) {
+  if (IS_DEMO) return createDemoPrestation(data);
+
   const response = await fetch(`${API_URL}/prestations`, {
     method: "POST",
     credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
 
@@ -42,12 +54,12 @@ export async function createPrestation(data) {
 }
 
 export async function updatePrestation(id, data) {
+  if (IS_DEMO) return updateDemoPrestation(id, data);
+
   const response = await fetch(`${API_URL}/prestations/${id}`, {
     method: "PUT",
     credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
 
@@ -55,6 +67,8 @@ export async function updatePrestation(id, data) {
 }
 
 export async function deletePrestation(id) {
+  if (IS_DEMO) return deleteDemoPrestation(id);
+
   const response = await fetch(`${API_URL}/prestations/${id}`, {
     method: "DELETE",
     credentials: "include",

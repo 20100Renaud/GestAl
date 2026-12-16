@@ -1,14 +1,17 @@
 import { useEffect, useState, useCallback, useMemo } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
+import { getMyProfile, updateMyProfile } from "../../api/users.js";
+import { normalizeUpper, normalizeCamel } from "../../utils/normalizeField.js";
 import Sidebar from "./Sidebar.jsx";
 import Topbar from "./Topbar.jsx";
 import UsersModal from "../modals/Users_Modal.jsx";
-import { getMyProfile, updateMyProfile } from "../../api/users.js";
-import { normalizeUpper, normalizeCamel } from "../../utils/normalizeField.js";
+
 import SessionExpirationNotice from "../alerts/SessionExpirationNotice.jsx";
 import Alert from "../alerts/Alert.jsx";
 import ConfirmModal from "../alerts/ConfirmModal.jsx";
+
+
 
 const emptyProfile = {
   ID_User: "",
@@ -25,7 +28,7 @@ const emptyProfile = {
 };
 
 export default function Layout() {
-  const { user, logout, sessionExpired } = useAuth();
+  const { user, logout, sessionExpired, refreshUser } = useAuth();
   const navigate = useNavigate();
 
   const [showProfile, setShowProfile] = useState(false);
@@ -104,7 +107,13 @@ export default function Layout() {
 
     try {
       const data = await getMyProfile();
-      const profile = data.user;
+      const profile = data?.user;
+
+      if (!profile?.ID_User) {
+        throw new Error(
+          "Impossible de récupérer les informations de votre profil.",
+        );
+      }
 
       setForm({
         ID_User: profile.ID_User,
@@ -191,6 +200,7 @@ export default function Layout() {
       }
 
       await updateMyProfile(payload);
+      await refreshUser();
 
       setShowProfile(false);
       notify("Votre profil a été mis à jour.", "success");
@@ -253,6 +263,8 @@ export default function Layout() {
       {/* Main content */}
       <div className="flex-1 overflow-auto bg-blue-50">
         <Topbar onMenuClick={() => setSidebarOpen((open) => !open)} />
+
+
 
         <main className="p-8">
           <Outlet context={outletContext} />

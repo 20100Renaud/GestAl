@@ -1,3 +1,12 @@
+import { IS_DEMO } from "../config.js";
+
+import {
+  getDemoConsultationZonages,
+  createDemoConsultationZonage,
+  updateDemoConsultationZonage,
+  deleteDemoConsultationZonage,
+} from "../demo/demoConsultation-zonages.js";
+
 const API_URL = import.meta.env.VITE_API_URL;
 
 async function handleResponse(response) {
@@ -11,6 +20,10 @@ async function handleResponse(response) {
 }
 
 export async function getConsultationZonages(consultationId) {
+  if (IS_DEMO) {
+    return getDemoConsultationZonages(consultationId);
+  }
+
   const response = await fetch(
     `${API_URL}/consultation-zonages/${consultationId}/zonages`,
     {
@@ -23,6 +36,10 @@ export async function getConsultationZonages(consultationId) {
 }
 
 export async function createConsultationZonage(consultationId, data) {
+  if (IS_DEMO) {
+    return createDemoConsultationZonage(consultationId, data);
+  }
+
   const response = await fetch(
     `${API_URL}/consultation-zonages/${consultationId}/zonages`,
     {
@@ -39,6 +56,10 @@ export async function createConsultationZonage(consultationId, data) {
 }
 
 export async function updateConsultationZonage(consultationId, zonageId, data) {
+  if (IS_DEMO) {
+    return updateDemoConsultationZonage(consultationId, zonageId, data);
+  }
+
   const response = await fetch(
     `${API_URL}/consultation-zonages/${consultationId}/zonages/${zonageId}`,
     {
@@ -55,6 +76,10 @@ export async function updateConsultationZonage(consultationId, zonageId, data) {
 }
 
 export async function deleteConsultationZonage(consultationId, zonageId) {
+  if (IS_DEMO) {
+    return deleteDemoConsultationZonage(consultationId, zonageId);
+  }
+
   const response = await fetch(
     `${API_URL}/consultation-zonages/${consultationId}/zonages/${zonageId}`,
     {

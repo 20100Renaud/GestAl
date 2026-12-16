@@ -17,6 +17,8 @@ import {
 const AuthContext = createContext(null);
 const SessionTimerContext = createContext(null);
 
+
+
 // --------------------------------------------------
 // SESSION TIMER PROVIDER
 // --------------------------------------------------
@@ -72,25 +74,47 @@ export function AuthProvider({ children }) {
 
   const expirationHandled = useRef(false);
 
-  // Vérification de l'authentification
+  const refreshUser = useCallback(async () => {
+    const data = await getCurrentUser();
+    const currentUser = data?.user ?? null;
+
+    setUser(currentUser);
+    setSessionExpiresAt(data?.expiresAt ?? null);
+
+    return currentUser;
+  }, []);
+  
+  // Vérification de l'authentification au démarrage
   useEffect(() => {
+    let cancelled = false;
+
     async function checkAuthentication() {
-      // Temporaire
       try {
         const data = await getCurrentUser();
+
+        if (cancelled) return;
 
         setUser(data?.user ?? null);
         setSessionExpiresAt(data?.user ? (data.expiresAt ?? null) : null);
       } catch (error) {
         console.error("Authentication check failed:", error);
-        setUser(null);
-        setSessionExpiresAt(null);
+
+        if (!cancelled) {
+          setUser(null);
+          setSessionExpiresAt(null);
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     }
 
     checkAuthentication();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Déconnexion automatique
@@ -120,6 +144,10 @@ export function AuthProvider({ children }) {
     const data = await getCurrentUser();
     const currentUser = data?.user ?? null;
 
+    if (!currentUser) {
+      throw new Error("Impossible de récupérer l'utilisateur connecté.");
+    }
+
     setUser(currentUser);
     setSessionExpiresAt(data?.expiresAt ?? null);
 
@@ -138,7 +166,7 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
-  // Valeur stable du contexte d'authentification
+  // Valeur du contexte
   const authValue = useMemo(
     () => ({
       user,
@@ -146,11 +174,20 @@ export function AuthProvider({ children }) {
       isAuthenticated: user !== null,
       login,
       logout,
+      refreshUser,
       sessionExpiresAt,
       sessionExpired,
       setSessionExpired,
     }),
-    [user, loading, login, logout, sessionExpiresAt, sessionExpired],
+    [
+      user,
+      loading,
+      login,
+      logout,
+      refreshUser,
+      sessionExpiresAt,
+      sessionExpired,
+    ],
   );
 
   return (

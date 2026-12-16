@@ -1,3 +1,16 @@
+import { IS_DEMO } from "../config.js";
+
+import {
+  getDemoPaiements,
+  getDemoPaiement,
+  createDemoPaiement,
+  updateDemoPaiement,
+  deleteDemoPaiement,
+  declarerDemoPaiementsGroupe,
+} from "../demo/demoPaiements.js";
+
+import { getDemoUser, isDemoAuthenticated } from "../demo/demoAuth.js";
+
 const API_URL = import.meta.env.VITE_API_URL;
 
 async function handleResponse(response) {
@@ -10,7 +23,25 @@ async function handleResponse(response) {
   return data;
 }
 
+function getCurrentDemoUserId() {
+  if (!isDemoAuthenticated()) {
+    throw new Error("Utilisateur DEMO non authentifié.");
+  }
+
+  const user = getDemoUser();
+
+  if (!user) {
+    throw new Error("Utilisateur DEMO introuvable.");
+  }
+
+  return user.ID_User;
+}
+
 export async function getPaiements() {
+  if (IS_DEMO) {
+    return getDemoPaiements(getCurrentDemoUserId());
+  }
+
   const response = await fetch(`${API_URL}/paiements`, {
     method: "GET",
     credentials: "include",
@@ -20,6 +51,10 @@ export async function getPaiements() {
 }
 
 export async function getPaiement(id) {
+  if (IS_DEMO) {
+    return getDemoPaiement(id, getCurrentDemoUserId());
+  }
+
   const response = await fetch(`${API_URL}/paiements/${id}`, {
     method: "GET",
     credentials: "include",
@@ -29,6 +64,10 @@ export async function getPaiement(id) {
 }
 
 export async function createPaiement(paiement) {
+  if (IS_DEMO) {
+    return createDemoPaiement(paiement, getCurrentDemoUserId());
+  }
+
   const response = await fetch(`${API_URL}/paiements`, {
     method: "POST",
     credentials: "include",
@@ -42,6 +81,10 @@ export async function createPaiement(paiement) {
 }
 
 export async function updatePaiement(id, paiement) {
+  if (IS_DEMO) {
+    return updateDemoPaiement(id, paiement, getCurrentDemoUserId());
+  }
+
   const response = await fetch(`${API_URL}/paiements/${id}`, {
     method: "PATCH",
     credentials: "include",
@@ -55,6 +98,10 @@ export async function updatePaiement(id, paiement) {
 }
 
 export async function deletePaiement(id) {
+  if (IS_DEMO) {
+    return deleteDemoPaiement(id, getCurrentDemoUserId());
+  }
+
   const response = await fetch(`${API_URL}/paiements/${id}`, {
     method: "DELETE",
     credentials: "include",
@@ -64,6 +111,10 @@ export async function deletePaiement(id) {
 }
 
 export async function declarerPaiementsGroupe(data) {
+  if (IS_DEMO) {
+    return declarerDemoPaiementsGroupe(data, getCurrentDemoUserId());
+  }
+
   const response = await fetch(`${API_URL}/paiements/declaration-groupee`, {
     method: "PATCH",
     credentials: "include",
