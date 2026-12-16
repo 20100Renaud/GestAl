@@ -7,14 +7,14 @@ export const prestataire = {
   prenom: "Marilyne",
   nom: "JOBERT",
   discipline: "Ostéopathe animalier",
-
+  numero : "Numero Ordinal - OA100",
   photo: mjPhoto,
 
   description:
     "Accompagner votre animal vers un meilleur équilibre et un bien-être durable.",
 
   accroche:
-    "Accompagner votre animal vers un meilleur équilibre et un bien-être durable.",
+    "Je regroupe toutes les informations disponibles pour votre animal : vos observations, sa façon de se déplacer, j'effectue des tests de mobilité des différentes structures… J’établis un schéma fonctionnel duquel ressortent les interventions à réaliser pour l’aider au mieux. Ces interventions sont uniquement manuelles.",
 
   presentation: [
     "Passionnée par les animaux depuis mon enfance, j'ai toujours souhaité faire de leur bien-être une priorité.",
@@ -22,9 +22,9 @@ export const prestataire = {
   ],
 
   parcours: [
-    "Formation en ostéopathie animale.",
-    "Expérience auprès de différentes espèces animales.",
-    "Formation continue et perfectionnement professionnel.",
+    "Dilpomée et pratitienne d'Ostéopathie animal depuis 2012",
+    "Pratitienne depuis plus de 14 ans",
+    "Principalement chevaux, chiens, chats, Nac..",
   ],
 
   specialites: ["Chiens", "Chats", "Chevaux"],
@@ -34,7 +34,8 @@ export const prestataire = {
 
   consultations: {
     description:
-      "Les chevaux sont uniquement manipulés à domicile alors que les chiens, chats et NAC sont préferablement vus en cabinet afin d'avoir une meilleure approche de l'animal en limitant le stress et la territorialité.\n\n" + "Je vous accueille sur rendez-vous à Piffonds du mardi au samedi et à St-Martin-du-Tertre le vendredi.",
+      "Les chevaux sont uniquement manipulés à domicile alors que les chiens, chats et NAC sont préferablement vus en cabinet afin d'avoir une meilleure approche de l'animal en limitant le stress et la territorialité.\n\n" +
+      "Je vous accueille sur rendez-vous à Piffonds du mardi au samedi et à St-Martin-du-Tertre le vendredi.",
     lieu: "En cabinet et en déplacement",
     tel: "06 60 53 14 55",
     mail: "eqcaetio@gmail.com",

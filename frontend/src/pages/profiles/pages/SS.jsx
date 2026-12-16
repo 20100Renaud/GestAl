@@ -11,7 +11,7 @@ export const prestataire = {
   photo: ssPhoto,
 
   description: "Présentation du professionnel.",
-
+  numero: "Numero Ordinal - OA2499",
   accroche: "",
   presentation: [],
   parcours: [],
