@@ -1,4 +1,4 @@
-import { IS_DEMO } from "../config.js";
+import { IS_DEMO, API_URL } from "../config.js";
 
 import {
   demoLogin,
@@ -20,8 +20,6 @@ async function handleResponse(response) {
 
   return data;
 }
-
-const API_URL = import.meta.env.VITE_API_URL;
 
 // --------------------------------------------------
 // LOGIN
