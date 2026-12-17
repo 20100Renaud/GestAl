@@ -17,8 +17,6 @@ export const EMPTY_DATABASE = {
   T_Deplacements: [],
 };
 
-
-
 export const DEMO_DATABASE = {
   ...EMPTY_DATABASE,
 
@@ -373,8 +371,6 @@ export const DEMO_DATABASE = {
   ],
 };
 
-
-
 // --------------------------------------------------
 // ID FIELDS
 // --------------------------------------------------
@@ -664,7 +660,7 @@ export function remove(table, id) {
 // RESET DATABASE
 // --------------------------------------------------
 
-export function resetDatabase(seedData = EMPTY_DATABASE) {
+export function resetDatabase(seedData = DEMO_DATABASE) {
   validateSeedData(seedData);
 
   const database = {
@@ -681,7 +677,7 @@ export function resetDatabase(seedData = EMPTY_DATABASE) {
 // RESET DEMO APPLICATION
 // --------------------------------------------------
 
-export function resetDemoApplication(seedData = EMPTY_DATABASE) {
+export function resetDemoApplication(seedData = DEMO_DATABASE) {
   const database = resetDatabase(seedData);
 
   localStorage.removeItem(DEMO_AUTH_KEY);

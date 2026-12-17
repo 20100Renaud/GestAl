@@ -1,10 +1,6 @@
 import { createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
-import { toCanvas } from "html-to-image";
-import jsPDF from "jspdf";
-
-import ConsultationPrintPage from "../components/compteRendu/PrintPage";
 
 import { formatDate, sanitize } from "../components/compteRendu/utils";
 
@@ -19,6 +15,14 @@ export async function generateConsultationPdf({
   zonages = [],
   mode = "preview",
 }) {
+  // Chargement à la demande des bibliothèques et du composant PDF
+  const [{ toCanvas }, { default: jsPDF }, { default: ConsultationPrintPage }] =
+    await Promise.all([
+      import("html-to-image"),
+      import("jspdf"),
+      import("../components/compteRendu/PrintPage"),
+    ]);
+
   const container = document.createElement("div");
 
   Object.assign(container.style, {
@@ -33,7 +37,7 @@ export async function generateConsultationPdf({
     isolation: "isolate",
   });
 
-  container.className = "light";;
+  container.className = "light";
 
   document.body.appendChild(container);
 

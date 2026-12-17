@@ -131,9 +131,7 @@ function validateConsultation(data, existing = null) {
     typeof finalData.Description_Consultation !== "string" ||
     !finalData.Description_Consultation.trim()
   ) {
-    throw new Error(
-      "Prestation, Animal, Tarif, Motif et Description sont requis",
-    );
+    throw new Error("Prestation, Animal, Tarif et Description sont requis");
   }
 
   const prestation = demoGetById("T_Prestations", finalData.ID_Prestation);

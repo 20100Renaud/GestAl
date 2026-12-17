@@ -17,7 +17,7 @@ if (IS_DEMO) {
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/GestAl">
       <AuthProvider>
         <PageTitleProvider>
           <App />

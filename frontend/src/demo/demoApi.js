@@ -1,6 +1,5 @@
 import { getAll, getById, insert, update, remove } from "./demoSeed.js";
 
-
 export function demoFindOne(table, predicate) {
   return getAll(table).find(predicate) ?? null;
 }
@@ -43,7 +42,7 @@ export function demoUpdate(table, id, data) {
 }
 
 export function demoDelete(table, id) {
-  remove(table, id);
+  return remove(table, id);
 }
 
 export function demoFind(table, predicate) {
