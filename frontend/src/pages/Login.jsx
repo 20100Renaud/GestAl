@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
-import { ShieldCheck, Stethoscope, UserRound, Users } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext.jsx";
 import { IS_DEMO } from "../config.js";
@@ -10,29 +9,10 @@ import PublicHeader from "../components/headers/PublicHeader.jsx";
 import Footer from "../components/headers/Footer.jsx";
 import ErrorModal from "../components/alerts/ErrorModal.jsx";
 import DemoUsersModal from "../components/ui/DemoUsersModal.jsx";
+import DemoInfoModal from "../components/ui/DemoInfoModal.jsx";
 import Button from "../components/ui/Button.jsx";
 import Input from "../components/ui/Input.jsx";
-
-const roleConfig = {
-  ADMIN: {
-    label: "Administrateur",
-    description: "Accès à l'administration et à la gestion des utilisateurs.",
-    icon: ShieldCheck,
-    color: "bg-purple-100 text-purple-700",
-  },
-  PRO: {
-    label: "Professionnel",
-    description: "Accès à l'espace professionnel et à ses fonctionnalités.",
-    icon: Stethoscope,
-    color: "bg-blue-100 text-blue-700",
-  },
-  CLIENT: {
-    label: "Client",
-    description: "Accès à l'espace client.",
-    icon: UserRound,
-    color: "bg-green-100 text-green-700",
-  },
-};
+import { Users, Info } from "lucide-react";
 
 export default function Login() {
   const { login } = useAuth();
@@ -98,12 +78,17 @@ const [showDemoUsers, setShowDemoUsers] = useState(false);
               </div>
             )}
 
-            {/* DEMO ACCOUNTS BUTTON */}
+            {/* MODE DEMO */}
             {IS_DEMO && (
-              <div className="my-5 border-y border-blue-100 py-5">
-                <p className="mb-2 text-center text-xs text-blue-400">
-                  Choisissez un profil pour vous connecter.
-                </p>
+              <div className="flex flex-col justify-around my-5 border border-blue-100 px-2 py-4 bg-blue-50 rounded gap-2">
+                <button
+                  type="button"
+                  className="flex items-center justify-center gap-1 mb-2 text-center text-xs text-blue-400 font-semibold px-4 py-2 rounded-md  text-blue-700 transition hover:bg-white border border border-blue-50 hover:border-blue-300  cursor-pointer"
+                  onClick={() => setShowDemoModal(true)}
+                >
+                  <Info size={18} />
+                  MODE DÉMO
+                </button>
 
                 <Button
                   type="button"
@@ -112,7 +97,7 @@ const [showDemoUsers, setShowDemoUsers] = useState(false);
                   onClick={() => setShowDemoUsers(true)}
                 >
                   <Users size={18} />
-                  Comptes de démonstration
+                  Profils disponibles
                 </Button>
               </div>
             )}
@@ -154,6 +139,12 @@ const [showDemoUsers, setShowDemoUsers] = useState(false);
           </div>
         </div>
       </div>
+
+      {/* DEMO INFO MODAL */}
+      <DemoInfoModal
+        open={showDemoModal}
+        onClose={() => setShowDemoModal(false)}
+      />
 
       {/* DEMO ACCOUNTS MODAL */}
       <DemoUsersModal

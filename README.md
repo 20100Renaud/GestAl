@@ -92,6 +92,33 @@ Les scripts sont définis dans le `package.json` à la racine du projet.
 | Backend | `http://localhost:3000` | API Express |
 | Frontend | `http://localhost:5173` | Application React |
 
+## Tests
+### Tous les tests
+`~/GestAl/backend$`
+```
+npm run test
+```
+
+`~/GestAl/frontend`
+```
+npm run test
+```
+
+### Tests ciblés
+ - Tous les tests d'un dossier, exemple :
+ ```
+npx vitest run src/demo/
+```
+ - Pour un test précis, exemple :
+```
+npx vitest run src/demo/demoApi.test.js
+```
+
+### Mode surveillance
+```
+npm run test:watch
+```
+
 ### PostgreSQL
 
 Le service PostgreSQL est démarré automatiquement avec Docker Compose.
