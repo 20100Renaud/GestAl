@@ -35,7 +35,7 @@ export default function BackToTop() {
       aria-label="Retour en haut de page"
       title="Retour en haut"
       className="
-        fixed bottom-6 right-6 z-50
+        fixed bottom-12 right-2 sm:right-6 z-50
         flex h-12 w-12
         transition-all duration-300
         hover:-translate-y-1 hover:shadow-xl

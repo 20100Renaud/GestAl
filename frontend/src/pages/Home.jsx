@@ -87,17 +87,17 @@ export default function Home() {
 
               {/* Boutons de navigation */}
               <div className="mt-9 flex gap-4 justify-center">
-                <a href="#espace-pro">
-                  <Button variant="dark_blue">
-                    Professionnels
-                    <BriefcaseBusiness size={19} className="ml-2" />
-                  </Button>
-                </a>
-
                 <a href="#espace-client">
                   <Button variant="clear_blue">
                     Propriétaires
                     <PawPrint size={19} className="ml-2" />
+                  </Button>
+                </a>
+                
+                <a href="#espace-pro">
+                  <Button variant="dark_blue">
+                    Professionnels
+                    <BriefcaseBusiness size={19} className="ml-2" />
                   </Button>
                 </a>
               </div>

@@ -12,7 +12,7 @@ import {
   Route,
   Footprints,
   ToothbrushSparkles,
-  HeartHandshake,
+  Icon,
   Hand,
   Clock,
   BookOpenText,
@@ -21,6 +21,7 @@ import {
   CalendarSync,
   Stethoscope,
 } from "lucide-react";
+import { yinYang, handGear } from "@lucide/lab";
 
 export default function Prestataires() {
   return (
@@ -253,7 +254,7 @@ export default function Prestataires() {
 
                 <div className="flex-1 rounded-2xl border border-blue-200 bg-white p-6 shadow-sm">
                   <div className="flex items-center gap-2 text-xl font-bold text-blue-950">
-                    <Stethoscope strokeWidth={1.25} />
+                    <Stethoscope />
                     Le vétérinaire
                   </div>
 
@@ -331,14 +332,14 @@ export default function Prestataires() {
               </div>
             </div>
 
-            {/* RÉGULIER */}
+            {/* ENTRETIEN */}
             <div>
               <div className="mb-4 flex items-center gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
                   <CalendarSync size={23} strokeWidth={1.25} />
                 </span>
                 <div>
-                  <h4 className="text-xl font-bold text-blue-950">Régulier</h4>
+                  <h4 className="text-xl font-bold text-blue-950">Entretien</h4>
                   <p className="text-sm text-blue-500">
                     L'entretien indispensable au quotidien
                   </p>
@@ -406,7 +407,7 @@ export default function Prestataires() {
               </div>
             </div>
 
-            {/* OCCASIONNEL */}
+            {/* PREVENTION */}
             <div className="my-8">
               <div className="mb-4 flex items-center gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
@@ -414,7 +415,7 @@ export default function Prestataires() {
                 </span>
                 <div>
                   <h4 className="text-xl font-bold text-blue-950">
-                    Occasionnel
+                    Prévention
                   </h4>
                   <p className="text-sm text-blue-500">
                     Des interventions ponctuelles
@@ -426,7 +427,7 @@ export default function Prestataires() {
                 {/* SHIATSU */}
                 <div className="rounded-2xl border border-blue-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
                   <div className="flex items-center gap-2 text-xl font-bold text-blue-950">
-                    <HeartHandshake size={23} />
+                    <Icon iconNode={yinYang} size={23} />
                     Le shiatsu
                   </div>
                   <p className="mt-3 text-sm leading-7 text-blue-600">
@@ -452,7 +453,7 @@ export default function Prestataires() {
                 {/* OSTEOPATHIE */}
                 <div className="rounded-2xl border border-blue-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
                   <div className="flex items-center gap-2 text-xl font-bold text-blue-950">
-                    <Users size={23} />
+                    <Icon iconNode={handGear} size={23} />
                     L'ostéopathie
                   </div>
                   <p className="mt-3 text-sm leading-7 text-blue-600">
