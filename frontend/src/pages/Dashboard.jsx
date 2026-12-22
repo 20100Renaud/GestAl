@@ -310,7 +310,7 @@ export default function Dashboard() {
           secondaryValue={
             loading ? "…" : formatCurrency(montantEnAttenteEncaissement)
           }
-          secondarySubtitle="à encaisser"
+          secondarySubtitle="au total"
           onCardClick={() => navigate("/paiements?statut=a-encaisser")}
           borderColor="border-t-purple-600"
           titleColor="text-purple-700"
@@ -319,7 +319,7 @@ export default function Dashboard() {
           secondaryValueColor="text-purple-700"
           secondarySubtitleColor="text-purple-400"
         />
-        
+
         <CardDashboard
           title="À DÉCLARER"
           value={loading ? "…" : paiementsEnAttenteDeclaration.length}
@@ -331,7 +331,7 @@ export default function Dashboard() {
           secondaryValue={
             loading ? "…" : formatCurrency(montantEnAttenteDeclaration)
           }
-          secondarySubtitle="à déclarer"
+          secondarySubtitle="au total"
           onCardClick={() => navigate("/paiements?statut=a-declarer")}
           borderColor="border-t-orange-600"
           titleColor="text-orange-700"
